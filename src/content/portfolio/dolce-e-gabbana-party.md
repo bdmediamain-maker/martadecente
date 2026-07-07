@@ -1,0 +1,38 @@
+---
+title: "Dolce e Gabbana Party"
+category: "Brindisi Speciali"
+date: 2024-06-13
+cover: "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-Copertina-1.jpg"
+gallery:
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-01-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-02-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-03-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-04-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-05-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-06-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-07-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-08-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-09-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-10-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-11-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-12-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-13-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-14-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-15-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-16-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-17-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-18-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-19-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-20-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-22-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-23-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-24-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-25-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-26-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-27-1.jpg"
+  - "/src/assets/portfolio/dolce-e-gabbana-party/Dolce-e-Gabbana-Party-28-1.jpg"
+excerpt: "Per celebrare i suoi 40 anni, Cristina ha organizzato un evento straordinario che ha esaltato i sapori e le tradizioni della Sicilia."
+lang: "it"
+---
+
+Per celebrare i suoi 40 anni, Cristina ha organizzato un evento straordinario che ha esaltato i sapori e le tradizioni della Sicilia. Curato dalla talentuosa wedding event planner Marta Decente, l’evento ha accolto ospiti da tutto il mondo, offrendo tre giorni di esperienze indimenticabili, dall’incantevole Cefalù alla storica Casena Mongerrati.

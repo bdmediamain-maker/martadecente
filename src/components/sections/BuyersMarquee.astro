@@ -1,0 +1,37 @@
+---
+// Marquee buyer (loghi non estraibili in statico → nomi tipografici; {{TODO-cliente}}: loghi).
+import { buyersIntro } from "@/data/content";
+const buyers = ["Giglio", "Contorno", "Abbate Group", "Jacadi", "Maison", "Reoro", "Conad", "Feder", "Confindustria"];
+const row = [...buyers, ...buyers];
+---
+<section class="border-y border-stone-100 bg-white py-14 overflow-hidden">
+  <p class="mx-auto max-w-2xl px-5 text-center text-sm text-muted">{buyersIntro}</p>
+  <div class="marquee mt-8 flex gap-12" aria-hidden="true">
+    {
+      row.map((b) => (
+        <span class="shrink-0 whitespace-nowrap text-xl font-medium tracking-tight text-stone-400">
+          {b}
+        </span>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .marquee {
+    width: max-content;
+    animation: scroll-x 30s linear infinite;
+  }
+  @keyframes scroll-x {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+</style>

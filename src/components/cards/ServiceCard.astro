@@ -1,0 +1,59 @@
+---
+// Card servizio — animazione: BORDO GRADIENTE CONICO ROTANTE (glow corallo→lavanda) + lift.
+interface Props {
+  title: string;
+  body: string;
+  class?: string;
+}
+const { title, body, class: className = "" } = Astro.props;
+---
+<article
+  class={`svc relative rounded-[var(--radius-card)] border border-stone-100 bg-white p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-soft ${className}`}
+  data-reveal
+>
+  <h3 class="relative z-10 text-lg font-semibold tracking-tight">{title}</h3>
+  <p class="relative z-10 mt-2 text-[0.975rem] leading-relaxed text-muted">{body}</p>
+</article>
+
+<style>
+  @property --svc-a {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  .svc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--svc-a),
+      transparent 0deg,
+      var(--color-coral) 90deg,
+      var(--color-blob-lav) 180deg,
+      transparent 300deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .svc:hover::before {
+    opacity: 1;
+    animation: svc-rotate 2.8s linear infinite;
+  }
+  @keyframes svc-rotate {
+    to {
+      --svc-a: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc:hover::before {
+      animation: none;
+    }
+  }
+</style>

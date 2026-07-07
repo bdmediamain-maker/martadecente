@@ -1,0 +1,47 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Section from "@/components/ui/Section.astro";
+import ServiceCard from "@/components/cards/ServiceCard.astro";
+import CtaBand from "@/components/sections/CtaBand.astro";
+import { siteImage } from "@/lib/images";
+import { servicesGroup1, servicesGroup2 } from "@/data/content";
+
+const heroImg = siteImage("/src/assets/site/servizi-hero.jpg");
+const ctaImg = siteImage("/src/assets/site/destination-hero.jpg");
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Servizi", href: "/servizi/" },
+];
+---
+<BaseLayout
+  title="Wedding Services — i nostri servizi"
+  description="19 servizi per il tuo matrimonio ed evento: location, catering, cerimonia, flower e cake design, allestimenti, coordinamento e molto altro."
+>
+  <PageHeader
+    eyebrow="Wedding Services"
+    title="Tutto quello che serve, in un unico interlocutore"
+    lead="Dalla location al viaggio di nozze: ci occupiamo di ogni dettaglio, così tu pensi solo a emozionarti."
+    crumbs={crumbs}
+    image={heroImg}
+    imageAlt="Allestimento di un matrimonio firmato Marta Decente"
+  />
+
+  <Section bg="bg">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {servicesGroup1.map((s) => <ServiceCard title={s.title} body={s.body} />)}
+    </div>
+  </Section>
+
+  <Section bg="lavender">
+    <div class="mb-10 max-w-2xl" data-reveal>
+      <p class="text-sm font-medium uppercase tracking-[0.12em] text-muted">Marta Decente Weddings &amp; Events Planner</p>
+      <h2 class="mt-3 tracking-tight" style="font-size:var(--text-h2)">E ancora, per rendere tutto perfetto</h2>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {servicesGroup2.map((s) => <ServiceCard title={s.title} body={s.body} />)}
+    </div>
+  </Section>
+
+  <CtaBand image={ctaImg} imageAlt="Destination wedding in Sicilia" topBlend="var(--color-lavender)" bottomBlend="var(--color-ink)" />
+</BaseLayout>

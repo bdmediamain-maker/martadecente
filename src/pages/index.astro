@@ -1,0 +1,58 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import SaveTheDate from "@/components/sections/SaveTheDate.astro";
+import FeaturedWork from "@/components/sections/FeaturedWork.astro";
+import ScenarioScroll from "@/components/sections/ScenarioScroll.astro";
+import TestimonialsNotes from "@/components/sections/TestimonialsNotes.astro";
+import Counters from "@/components/sections/Counters.astro";
+import CtaBand from "@/components/sections/CtaBand.astro";
+import BuyersMarquee from "@/components/sections/BuyersMarquee.astro";
+import FaqAccordion from "@/components/sections/FaqAccordion.astro";
+import LeadCapture from "@/components/sections/LeadCapture.astro";
+import PhotoBand from "@/components/sections/PhotoBand.astro";
+import { categoryCoverKey } from "@/lib/portfolio";
+import { portfolioImage, siteImage } from "@/lib/images";
+
+const bandImg = portfolioImage(await categoryCoverKey("Wedding", 1));
+const testiImg = portfolioImage(await categoryCoverKey("Wedding", 9));
+const countersImg = portfolioImage(await categoryCoverKey("Wedding", 6));
+const ctaImg = siteImage("/src/assets/site/destination-hero.jpg");
+
+const title = "Wedding & Events Planner a Palermo";
+const description =
+  "Marta Decente organizza matrimoni, destination wedding, feste ed eventi in tutta la Sicilia. Un'agenda umana al tuo fianco, dal primo sì all'ultimo brindisi.";
+---
+<BaseLayout title={title} description={description}>
+  <Hero />
+  <SaveTheDate />
+  <FeaturedWork />
+  <PhotoBand
+    image={bandImg}
+    imageAlt="Un matrimonio da sogno firmato Marta Decente"
+    eyebrow="La magia di un momento"
+    title="Il desiderio di una giornata perfetta"
+    text="Momenti suggestivi per donare l'emozione di un ricordo indelebile."
+    cta={{ label: "Guarda i matrimoni", href: "/wedding/" }}
+    ctaSecondary={{ label: "Richiedi preventivo", href: "/contatti/" }}
+    topBlend="var(--color-bg)"
+    bottomBlend="var(--color-bg)"
+  />
+  <ScenarioScroll />
+  <TestimonialsNotes
+    image={testiImg}
+    imageAlt="Un matrimonio da sogno firmato Marta Decente"
+    topBlend="var(--color-bg)"
+    bottomBlend="var(--color-ink)"
+  />
+  <Counters
+    image={countersImg}
+    imageAlt="Allestimenti floreali e matrimoni firmati Marta Decente"
+    topBlend="var(--color-ink)"
+    bottomBlend="var(--color-ink)"
+  />
+  <CtaBand image={ctaImg} imageAlt="Destination wedding in Sicilia" topBlend="var(--color-ink)" bottomBlend="#ffffff" />
+  <BuyersMarquee />
+  <FaqAccordion />
+  <LeadCapture topBlend="var(--color-bg)" />
+</BaseLayout>

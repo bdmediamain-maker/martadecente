@@ -1,0 +1,12 @@
+---
+// Label/eyebrow 14px Outfit Medium — meta color, uso per occhielli sezione.
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+<span
+  class={`inline-block text-sm font-medium uppercase tracking-[0.12em] text-muted ${className}`}
+>
+  <slot />
+</span>

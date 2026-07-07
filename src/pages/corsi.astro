@@ -1,0 +1,109 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Section from "@/components/ui/Section.astro";
+import PortfolioGrid from "@/components/sections/PortfolioGrid.astro";
+import CourseForm from "@/components/forms/CourseForm.astro";
+import PhotoBand from "@/components/sections/PhotoBand.astro";
+import { Image } from "astro:assets";
+import { getByCategory, toCardItem, categoryCoverKey } from "@/lib/portfolio";
+import { siteImage, portfolioImage } from "@/lib/images";
+import { corsi } from "@/data/content";
+
+const archivio = (await getByCategory("Corsi")).map(toCardItem);
+const heroImg = siteImage("/src/assets/site/corsi-hero.jpg");
+const comePartImg = portfolioImage(await categoryCoverKey("Wedding", 7));
+const locationImg = portfolioImage(await categoryCoverKey("Wedding", 12));
+const bandImg = portfolioImage(await categoryCoverKey("Corsi", 0));
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Corsi", href: "/corsi/" },
+];
+---
+<BaseLayout
+  title="Corsi per wedding & events planner"
+  description="Diventa wedding & events planner con Marta Decente: corso annuale a Palermo, pratico e teorico, con giornate di stage in affiancamento sugli eventi reali."
+>
+  <PageHeader
+    eyebrow="Formazione"
+    title="Diventa wedding & events planner"
+    lead="Un corso annuale a Palermo, pratico e teorico, per trasformare la passione in professione."
+    crumbs={crumbs}
+    image={heroImg}
+    imageAlt="Corso di formazione per wedding planner con Marta Decente"
+  />
+
+  <!-- Come partecipare — sfondo foto (velo forte per il testo lungo) -->
+  <section class="relative overflow-hidden py-20 md:py-28">
+    {comePartImg && <Image src={comePartImg} alt="Corso di formazione con Marta Decente" widths={[768, 1280, 1920]} sizes="100vw" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-top" />}
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/90 via-ink/85 to-ink/90" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 md:h-28" style="background:linear-gradient(to bottom, var(--color-ink), transparent)" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 md:h-28" style="background:linear-gradient(to top, var(--color-ink), transparent)" aria-hidden="true"></div>
+    <div class="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
+      <div class="mx-auto max-w-3xl text-bg" data-reveal>
+        <h2 class="tracking-tight" style="font-size:var(--text-h3)">Come partecipare</h2>
+        <div class="mt-6 space-y-4 leading-relaxed text-white/85" style="font-size:1.05rem">
+          {corsi.comePartecipare.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location dei corsi — sfondo foto (card bianche in risalto) -->
+  <section class="relative overflow-hidden py-20 md:py-28">
+    {locationImg && <Image src={locationImg} alt="Location dei corsi di Marta Decente" widths={[768, 1280, 1920]} sizes="100vw" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-top" />}
+    <div class="absolute inset-0 bg-gradient-to-t from-ink/86 via-ink/62 to-ink/80" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 md:h-28" style="background:linear-gradient(to bottom, var(--color-ink), transparent)" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 md:h-28" style="background:linear-gradient(to top, var(--color-bg), transparent)" aria-hidden="true"></div>
+    <div class="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
+      <div class="mb-8 text-bg" data-reveal>
+        <h2 class="tracking-tight" style="font-size:var(--text-h3)">Le location dei corsi</h2>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {
+          corsi.locations.map((l) => (
+            <div class="rounded-[var(--radius-card)] border border-stone-100 bg-white p-7 shadow-soft" data-reveal>
+              <h3 class="text-lg font-semibold tracking-tight">{l.name}</h3>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    archivio.length > 0 && (
+      <Section bg="bg">
+        <div class="mb-10 max-w-2xl" data-reveal>
+          <h2 class="tracking-tight" style="font-size:var(--text-h3)">Archivio eventi formativi</h2>
+          <p class="mt-3 text-muted">{corsi.archivioIntro}</p>
+        </div>
+        <PortfolioGrid items={archivio} />
+      </Section>
+    )
+  }
+
+  <PhotoBand
+    image={bandImg}
+    imageAlt="Marta Decente e i suoi corsisti durante un evento formativo"
+    eyebrow="La tua vocazione"
+    title="Diventa anche tu un wedding planner"
+    text="Formazione a 360°, giornate di stage in affiancamento sugli eventi reali e un manuale personalizzato."
+    cta={{ label: "Iscriviti al corso", href: "#iscriviti" }}
+    bottomBlend="var(--color-lavender)"
+  />
+
+  <Section id="iscriviti" bg="lavender">
+    <div class="mx-auto max-w-2xl">
+      <div class="mb-8 text-center" data-reveal>
+        <h2 class="tracking-tight" style="font-size:var(--text-h2)">Iscriviti al prossimo corso</h2>
+        <p class="mx-auto mt-3 max-w-md text-muted">
+          Per partecipare compila il form: verrai ricontattato dal nostro staff con tutti i dettagli e le modalità di partecipazione.
+        </p>
+      </div>
+      <div class="rounded-[var(--radius-2xl)] border border-stone-100 bg-white p-6 md:p-9" data-reveal>
+        <CourseForm />
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

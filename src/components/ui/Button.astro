@@ -1,0 +1,66 @@
+---
+// Button/Link pill. Varianti primary (dark) / secondary (bianca) / ghost.
+// `neon`: linee/glow corallo animate su hover (port del componente neon, palette del sito —
+// il corallo è decorativo, mai su testo: guardrail #1 rispettato).
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "md" | "lg";
+  type?: "button" | "submit";
+  neon?: boolean;
+  class?: string;
+  [key: string]: any;
+}
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  type = "button",
+  neon = false,
+  class: className = "",
+  ...rest
+} = Astro.props;
+
+const base =
+  "group relative inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-300 ease-in-out select-none";
+const sizes = {
+  md: "px-6 py-3 text-[0.95rem]",
+  lg: "px-8 py-4 text-base",
+};
+const variants = {
+  primary: "bg-ink text-bg hover:scale-[1.03] hover:shadow-soft active:scale-100",
+  secondary: "bg-white text-ink border border-stone-200 hover:border-stone-300 hover:scale-[1.02]",
+  ghost: "text-ink hover:opacity-70 underline-offset-4 hover:underline",
+};
+const cls = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+const Tag = href ? "a" : "button";
+---
+{
+  Tag === "a" ? (
+    <a href={href} class={cls} {...rest}>
+      {neon && (
+        <>
+          <span class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-coral to-transparent opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100" aria-hidden="true" />
+          <span class="pointer-events-none absolute inset-x-0 -bottom-px mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-coral to-transparent opacity-50 transition-opacity duration-500 ease-in-out group-hover:opacity-100" aria-hidden="true" />
+          <span class="pointer-events-none absolute inset-x-0 -bottom-1 mx-auto h-3 w-2/3 rounded-full bg-coral/40 blur-md opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100" aria-hidden="true" />
+        </>
+      )}
+      <span class="relative z-10 inline-flex items-center gap-2">
+        <slot />
+      </span>
+    </a>
+  ) : (
+    <button type={type} class={cls} {...rest}>
+      {neon && (
+        <>
+          <span class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-coral to-transparent opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100" aria-hidden="true" />
+          <span class="pointer-events-none absolute inset-x-0 -bottom-px mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-coral to-transparent opacity-50 transition-opacity duration-500 ease-in-out group-hover:opacity-100" aria-hidden="true" />
+          <span class="pointer-events-none absolute inset-x-0 -bottom-1 mx-auto h-3 w-2/3 rounded-full bg-coral/40 blur-md opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100" aria-hidden="true" />
+        </>
+      )}
+      <span class="relative z-10 inline-flex items-center gap-2">
+        <slot />
+      </span>
+    </button>
+  )
+}

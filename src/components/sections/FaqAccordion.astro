@@ -1,0 +1,70 @@
+---
+// FAQ accordion accessibile: height 0→auto 500ms, icona "+" ruota 45°. Da tastiera.
+import Section from "@/components/ui/Section.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import { faqs } from "@/data/content";
+
+interface Props {
+  items?: { q: string; a: string }[];
+  eyebrow?: string;
+  title?: string;
+}
+const { items = faqs, eyebrow = "Domande frequenti", title = "Le risposte alle domande più comuni" } =
+  Astro.props;
+---
+<Section id="faq" bg="bg">
+  <div class="mx-auto max-w-3xl">
+    <div class="text-center" data-reveal>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 class="mt-3 text-h2 tracking-tight" style="font-size:var(--text-h2)">{title}</h2>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-3">
+      {
+        items.map((f, i) => (
+          <div class="faq-item overflow-hidden rounded-2xl border border-stone-100 bg-white" data-reveal>
+            <h3>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+                aria-expanded="false"
+                aria-controls={`faq-panel-${i}`}
+                id={`faq-btn-${i}`}
+              >
+                <span class="text-base font-medium tracking-tight md:text-lg">{f.q}</span>
+                <span class="faq-icon grid h-8 w-8 shrink-0 place-items-center rounded-full bg-stone-100 transition-transform duration-500" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div
+              id={`faq-panel-${i}`}
+              role="region"
+              aria-labelledby={`faq-btn-${i}`}
+              class="faq-panel grid grid-rows-[0fr] transition-all duration-500 ease-in-out"
+            >
+              <div class="overflow-hidden">
+                <p class="px-6 pb-6 text-[0.975rem] leading-relaxed text-muted">{f.a}</p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".faq-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      const panel = btn.closest(".faq-item")?.querySelector<HTMLElement>(".faq-panel");
+      const icon = btn.querySelector<HTMLElement>(".faq-icon");
+      btn.setAttribute("aria-expanded", String(!expanded));
+      if (panel) panel.style.gridTemplateRows = expanded ? "0fr" : "1fr";
+      if (icon) icon.style.transform = expanded ? "rotate(0deg)" : "rotate(45deg)";
+    });
+  });
+</script>

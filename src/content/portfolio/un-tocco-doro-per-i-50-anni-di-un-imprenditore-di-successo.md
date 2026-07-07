@@ -1,0 +1,36 @@
+---
+title: "Un tocco d'oro per i 50 anni di un imprenditore di successo"
+category: "Brindisi Speciali"
+date: 2019-11-07
+cover: "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/copertina-compleanno.jpg"
+gallery:
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-002.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-003.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-007.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-008.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-009.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-013.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-042.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-019.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-021.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-011.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-034.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-032.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-036.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-038.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-014.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-031.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-039.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-041.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-027.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-048.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-049.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-001.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-045.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-046.jpg"
+  - "/src/assets/portfolio/un-tocco-doro-per-i-50-anni-di-un-imprenditore-di-successo/50-anni-Salvatore-Abbate-043.jpg"
+excerpt: "Prestigiosa Cena open air a base di pesce in una villa privata a Palermo per i 50 anni di Salvatore Abbate. Un evento dove l’oro fa da padrone. Ad accogliere gli ospiti eleganti colonne con candela…"
+lang: "it"
+---
+
+Prestigiosa Cena open air a base di pesce in una villa privata a Palermo per i 50 anni di Salvatore Abbate. Un evento dove l’oro fa da padrone. Ad accogliere gli ospiti eleganti colonne con candelabri in oro e luminose lucette a luce calda attorcigliate lungo le palme della villa, a richiamo dello stile scelto. Il colore scelto per il party viene inoltre riportato nella mise en place, grazie ai centrotavola realizzati con candelabri in rame attorniati da composizione floreali con margheritine da campo e dai confetti bianco/oro all’interno di prestigiosi portaconfetti in cristallo disposti sopra i tavoli della cena. Anche la torta richiama la classe e il prestigio del colore oro, adornata con un particolare cake topper, raffigurante i 50 anni di Salvo Abbate.

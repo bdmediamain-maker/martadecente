@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import MagazineList from "@/components/sections/MagazineList.astro";
+import { getPosts, getCategories, PAGE_SIZE } from "@/lib/blog";
+import { categoryCoverKey } from "@/lib/portfolio";
+import { portfolioImage } from "@/lib/images";
+
+const heroImg = portfolioImage(await categoryCoverKey("Wedding", 1));
+const posts = await getPosts();
+const categories = await getCategories();
+const total = Math.ceil(posts.length / PAGE_SIZE);
+const pagePosts = posts.slice(0, PAGE_SIZE);
+const latest = posts.slice(0, 4);
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Magazine", href: "/magazine/" },
+];
+---
+<BaseLayout
+  title="Magazine"
+  description="Il magazine di Marta Decente: eventi, corsi e novità dal mondo wedding. Dal commento su RaiNews al matrimonio di Dua Lipa in Sicilia."
+>
+  <PageHeader
+    eyebrow="Magazine"
+    title="Storie, eventi e novità dal mondo wedding"
+    lead="Rimani aggiornato sui nostri eventi, sui corsi e sulle novità del mondo wedding."
+    crumbs={crumbs}
+    image={heroImg}
+    imageAlt="Dietro le quinte di un evento firmato Marta Decente"
+  />
+  <MagazineList posts={pagePosts} latest={latest} categories={categories} page={{ current: 1, total }} />
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+// Card scenario/tappa — animazione: RIEMPIMENTO "liquido" pastello che sale dal basso + lift.
+// 288×160, bianca, rounded-3xl; etichetta in alto, testo in basso.
+interface Props {
+  label: string;
+  text: string;
+  class?: string;
+}
+const { label, text, class: className = "" } = Astro.props;
+---
+<article
+  class={`group relative flex h-40 w-72 shrink-0 flex-col justify-between overflow-hidden rounded-[1.5rem] border border-stone-100 bg-white p-6 shadow-soft transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-soft ${className}`}
+  data-reveal
+>
+  <!-- riempimento pastello dal basso -->
+  <span
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-0 bg-gradient-to-t from-blob-rose via-blob-rose to-lavender transition-[height] duration-500 ease-out group-hover:h-full"
+    aria-hidden="true"
+  ></span>
+  <span class="relative z-10 text-sm font-medium text-stone-400 transition-colors group-hover:text-ink/60">{label}</span>
+  <p class="relative z-10 text-xl leading-snug text-stone-800">{text}</p>
+</article>

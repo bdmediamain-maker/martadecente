@@ -1,0 +1,108 @@
+---
+// 4 contatori animati. Con `image` → sfondo fotografico + velo scuro + testo chiaro (stile CtaBand),
+// bordi sfumati per fondersi con le sezioni adiacenti. Senza → superficie piena (fallback).
+import Section from "@/components/ui/Section.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { counters } from "@/data/content";
+
+interface Props {
+  image?: ImageMetadata;
+  imageAlt?: string;
+  topBlend?: string;
+  bottomBlend?: string;
+}
+const {
+  image,
+  imageAlt,
+  topBlend = "var(--color-bg)",
+  bottomBlend = "var(--color-bg)",
+} = Astro.props;
+---
+{
+  image ? (
+    <section class="relative overflow-hidden py-24 text-center text-bg md:py-28">
+      <Image
+        src={image}
+        alt={imageAlt ?? "Allestimenti e matrimoni firmati Marta Decente"}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover object-top"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/62 to-ink/60" aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 md:h-28" style={`background:linear-gradient(to bottom, ${topBlend}, transparent)`} aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 md:h-28" style={`background:linear-gradient(to top, ${bottomBlend}, transparent)`} aria-hidden="true" />
+
+      <div class="relative z-10 mx-auto max-w-6xl px-5">
+        <dl class="grid grid-cols-2 gap-8 md:grid-cols-4">
+          {counters.map((c) => (
+            <div>
+              <dt class="sr-only">{c.label}</dt>
+              <dd>
+                <span class="counter block text-5xl font-semibold tracking-tight tabular-nums md:text-6xl" data-target={c.value ?? ""}>
+                  {c.value ?? "—"}
+                  {"todo" in c && c.todo ? <span class="align-super text-lg text-white/60">*</span> : null}
+                </span>
+                <span class="mt-2 block text-sm font-medium text-white/70">{c.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-8 text-xs text-white/50">* Dato in aggiornamento.</p>
+      </div>
+    </section>
+  ) : (
+    <Section bg="sage" class="text-center">
+      <dl class="grid grid-cols-2 gap-8 md:grid-cols-4">
+        {counters.map((c) => (
+          <div>
+            <dt class="sr-only">{c.label}</dt>
+            <dd>
+              <span class="counter block text-5xl font-semibold tracking-tight tabular-nums md:text-6xl" data-target={c.value ?? ""}>
+                {c.value ?? "—"}
+                {"todo" in c && c.todo ? <span class="align-super text-lg text-muted">*</span> : null}
+              </span>
+              <span class="mt-2 block text-sm font-medium text-muted">{c.label}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-8 text-xs text-stone-400">* Dato in aggiornamento.</p>
+    </Section>
+  )
+}
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>(".counter");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const animate = (el: HTMLElement) => {
+    const target = parseInt(el.dataset.target || "");
+    if (isNaN(target)) return;
+    if (reduce) {
+      el.childNodes[0].textContent = String(target);
+      return;
+    }
+    const dur = 1400;
+    const start = performance.now();
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.childNodes[0].textContent = Math.round(target * eased).toLocaleString("it-IT");
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          animate(e.target as HTMLElement);
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+  els.forEach((el) => io.observe(el));
+</script>

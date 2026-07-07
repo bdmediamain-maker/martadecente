@@ -1,0 +1,39 @@
+---
+// Breadcrumb accessibile + JSON-LD BreadcrumbList.
+import { breadcrumbSchema } from "@/lib/schema";
+interface Crumb {
+  name: string;
+  href: string;
+}
+interface Props {
+  items: Crumb[];
+  class?: string;
+  tone?: "dark" | "light";
+}
+const { items, class: className = "", tone = "dark" } = Astro.props;
+const schema = breadcrumbSchema(items.map((i) => ({ name: i.name, url: i.href })));
+const base = tone === "light" ? "text-white/70" : "text-muted";
+const linkHover = tone === "light" ? "hover:text-white" : "hover:text-ink";
+const current = tone === "light" ? "text-white" : "text-ink";
+---
+<nav aria-label="Breadcrumb" class={`text-sm ${base} ${className}`}>
+  <ol class="flex flex-wrap items-center gap-2">
+    {
+      items.map((c, i) => (
+        <li class="flex items-center gap-2">
+          {i < items.length - 1 ? (
+            <a href={c.href} class={`${linkHover} transition-colors`}>
+              {c.name}
+            </a>
+          ) : (
+            <span aria-current="page" class={current}>
+              {c.name}
+            </span>
+          )}
+          {i < items.length - 1 && <span aria-hidden="true">·</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

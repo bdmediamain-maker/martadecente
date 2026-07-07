@@ -1,0 +1,69 @@
+---
+// Hero: video wedding royalty-free (Mixkit License, no attribution) in loop + velo crema
+// per leggibilità del testo ink. H1 con 1 parola in Reenie Beanie, dual CTA.
+// Rispetta prefers-reduced-motion (mostra il poster, niente autoplay) e mette in pausa off-screen.
+import HandAccent from "@/components/ui/HandAccent.astro";
+import Button from "@/components/ui/Button.astro";
+import { hero } from "@/data/content";
+---
+<section class="relative flex min-h-[92vh] items-center justify-center overflow-hidden px-5 pb-16 pt-32 text-center">
+  <!-- Video di sfondo -->
+  <video
+    data-hero-video
+    class="absolute inset-0 h-full w-full object-cover"
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="/assets/video/hero-poster.jpg"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <source src="/assets/video/hero-wedding.mp4" type="video/mp4" />
+  </video>
+  <!-- Velo crema per contrasto AA del testo ink -->
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-bg/78 via-bg/58 to-bg/88"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-4xl">
+    <p class="mb-6 inline-block rounded-full border border-stone-200/70 bg-white/60 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur-sm">
+      Wedding &amp; Events Planner · Palermo
+    </p>
+    <h1 class="mx-auto max-w-3xl text-balance font-semibold" style="font-size:var(--text-display)">
+      {hero.lineBefore}{" "}
+      <HandAccent class="text-[1.15em]">{hero.handWord}</HandAccent>{hero.lineAfter}
+    </h1>
+    <p class="mx-auto mt-7 max-w-xl text-pretty text-ink/80" style="font-size:var(--text-lead)">
+      {hero.subtitle}
+    </p>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+      <Button href="/contatti/" size="lg" neon>Richiedi preventivo</Button>
+      <Button href="/wedding/" variant="secondary" size="lg">Scopri i matrimoni</Button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>("[data-hero-video]");
+  if (v) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      const tryPlay = () => v.play().catch(() => {});
+      // avvia dopo il caricamento per non pesare sull'LCP
+      if (document.readyState === "complete") tryPlay();
+      else window.addEventListener("load", tryPlay, { once: true });
+
+      // pausa quando l'hero non è più visibile (batteria/perf)
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries[0].isIntersecting ? v.play().catch(() => {}) : v.pause();
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(v);
+    }
+  }
+</script>

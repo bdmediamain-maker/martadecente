@@ -1,0 +1,94 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/ui/Section.astro";
+import Breadcrumb from "@/components/ui/Breadcrumb.astro";
+import BlogCard from "@/components/cards/BlogCard.astro";
+import BackgroundBlobs from "@/components/fx/BackgroundBlobs.astro";
+import Button from "@/components/ui/Button.astro";
+import { Image } from "astro:assets";
+import { siteImage, portfolioImage } from "@/lib/images";
+import { getPosts } from "@/lib/blog";
+import { articleSchema } from "@/lib/schema";
+import { render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry, posts } }));
+}
+
+const { entry, posts } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const cover = siteImage(d.cover) ?? portfolioImage(d.cover);
+const fmt = d.date.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+
+const related = posts.filter((p) => p.id !== entry.id).slice(0, 3);
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Magazine", href: "/magazine/" },
+  { name: d.title, href: `/magazine/${entry.id}/` },
+];
+const jsonLd = [
+  articleSchema({
+    title: d.title,
+    description: d.excerpt,
+    image: cover?.src,
+    datePublished: d.date.toISOString(),
+    url: `/magazine/${entry.id}/`,
+  }),
+];
+---
+<BaseLayout title={d.title} description={d.excerpt} image={cover?.src} ogType="article" jsonLd={jsonLd}>
+  <section class="relative overflow-hidden px-5 pb-8 pt-28 md:pt-32">
+    <BackgroundBlobs blobs={[{ color: "var(--color-blob-lav)", size: "320px", top: "8%", left: "2%", delay: "0s" }]} />
+    <div class="relative z-10 mx-auto max-w-3xl">
+      <Breadcrumb items={crumbs} class="mb-6" />
+      <div class="flex flex-wrap gap-2 text-xs font-medium uppercase tracking-[0.1em] text-muted">
+        {d.categories.map((c) => <span>{c}</span>)}
+      </div>
+      <h1 class="mt-3 font-semibold tracking-tight" style="font-size:var(--text-h2)">{d.title}</h1>
+      <time class="mt-3 block text-sm text-stone-400" datetime={d.date.toISOString()}>{fmt}</time>
+    </div>
+    {
+      cover && (
+        <div class="relative z-10 mx-auto mt-8 max-w-4xl overflow-hidden rounded-[var(--radius-2xl)]">
+          <Image src={cover} alt={d.title} widths={[600, 1000, 1400]} sizes="(max-width: 1024px) 100vw, 900px" loading="eager" class="aspect-[16/9] w-full object-cover object-top" />
+        </div>
+      )
+    }
+  </section>
+
+  <Section bg="bg">
+    <article class="prose prose-stone mx-auto max-w-2xl prose-headings:font-semibold prose-headings:tracking-tight prose-p:leading-relaxed">
+      {d.todo && <p class="rounded-2xl border border-dashed border-stone-300 bg-white px-5 py-3 text-sm text-muted">{"{{TODO-cliente}}"}: testo completo da recuperare.</p>}
+      <Content />
+    </article>
+    {
+      d.originalUrl && (
+        <p class="mx-auto mt-8 max-w-2xl text-xs text-stone-400">
+          Articolo originale: <a href={d.originalUrl} class="underline hover:text-ink" target="_blank" rel="noopener noreferrer">{d.originalUrl}</a>
+        </p>
+      )
+    }
+  </Section>
+
+  {
+    related.length > 0 && (
+      <Section bg="sage">
+        <h2 class="mb-8 tracking-tight" style="font-size:var(--text-h3)">Continua a leggere</h2>
+        <div class="grid gap-6 sm:grid-cols-3">
+          {related.map((p) => (
+            <BlogCard href={`/magazine/${p.id}/`} title={p.data.title} date={p.data.date} excerpt={p.data.excerpt} cover={p.data.cover} categories={p.data.categories} />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  <Section bg="bg" class="text-center">
+    <div class="mx-auto max-w-lg" data-reveal>
+      <h2 class="tracking-tight" style="font-size:var(--text-h3)">Organizziamo il tuo evento</h2>
+      <div class="mt-6"><Button href="/contatti/" neon>Richiedi preventivo</Button></div>
+    </div>
+  </Section>
+</BaseLayout>

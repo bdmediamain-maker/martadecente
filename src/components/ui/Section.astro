@@ -1,0 +1,22 @@
+---
+// Wrapper sezione con padding verticale coerente + max-width container.
+interface Props {
+  id?: string;
+  bg?: "bg" | "sage" | "lavender" | "white";
+  wide?: boolean; // container più largo
+  class?: string;
+  containerClass?: string;
+}
+const { id, bg = "bg", wide = false, class: className = "", containerClass = "" } = Astro.props;
+const bgMap = {
+  bg: "bg-bg",
+  sage: "bg-sage",
+  lavender: "bg-lavender",
+  white: "bg-white",
+};
+---
+<section id={id} class={`relative py-20 md:py-28 ${bgMap[bg]} ${className}`}>
+  <div class={`mx-auto px-5 md:px-8 ${wide ? "max-w-7xl" : "max-w-6xl"} ${containerClass}`}>
+    <slot />
+  </div>
+</section>

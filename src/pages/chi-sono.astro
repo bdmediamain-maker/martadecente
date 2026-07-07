@@ -1,0 +1,90 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Section from "@/components/ui/Section.astro";
+import ServiceCard from "@/components/cards/ServiceCard.astro";
+import Button from "@/components/ui/Button.astro";
+import LeadCapture from "@/components/sections/LeadCapture.astro";
+import PhotoBand from "@/components/sections/PhotoBand.astro";
+import { siteImage } from "@/lib/images";
+import { chiSono } from "@/data/content";
+
+const heroImg = siteImage("/src/assets/site/chi-sono-1.jpg");
+const bandImg = siteImage("/src/assets/site/save-the-date.jpg");
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Chi sono", href: "/chi-sono/" },
+];
+---
+<BaseLayout
+  title="Chi è Marta Decente"
+  description="Marta Decente, wedding & events planner a Palermo: esperienza, cura dei dettagli e una regia umana per matrimoni ed eventi in tutta la Sicilia."
+>
+  <PageHeader
+    eyebrow="Chi sono"
+    title={chiSono.title}
+    lead={chiSono.payoff}
+    crumbs={crumbs}
+    image={heroImg}
+    imageAlt="Marta Decente, wedding & events planner"
+  />
+
+  <Section bg="bg">
+    <div class="mx-auto max-w-3xl">
+      {
+        chiSono.bioTodo && (
+          <p class="mb-6 rounded-2xl border border-dashed border-stone-300 bg-white px-5 py-3 text-sm text-muted">
+            {/* placeholder evidente */}
+            {"{{TODO-cliente}}"}: inserire la biografia istituzionale (fama nazionale, licenze HACCP,
+            docenza ANFE, convenzioni). Non presente nel sito sorgente.
+          </p>
+        )
+      }
+      <p class="text-pretty leading-relaxed text-stone-700" style="font-size:1.075rem" data-reveal>
+        {chiSono.body}
+      </p>
+      <div class="mt-8" data-reveal>
+        <Button href={chiSono.biografiaPdf} variant="secondary">Scarica la biografia (PDF)</Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="sage">
+    <div class="grid gap-5 md:grid-cols-3">
+      {chiSono.cards.map((c) => (
+        <div data-reveal>
+          <ServiceCard title={c.title} body={c.body} />
+          <a href={c.href} class="mt-3 inline-block px-1 text-sm font-medium underline underline-offset-4 hover:opacity-70">
+            Scopri di più →
+          </a>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section bg="bg">
+    <div class="mx-auto max-w-3xl" data-reveal>
+      <h2 class="tracking-tight" style="font-size:var(--text-h3)">Servizio di consulenza e coordinamento degli eventi</h2>
+      <ul class="mt-6 flex flex-col gap-3">
+        {chiSono.consulenza.map((v) => (
+          <li class="flex items-start gap-3 text-stone-700">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" aria-hidden="true"></span>
+            <span>{v}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <PhotoBand
+    image={bandImg}
+    imageAlt="Marta con gli sposi durante un matrimonio"
+    eyebrow="Marta con gli sposi"
+    title="Al tuo fianco, dal primo sì all'ultimo brindisi"
+    text="Un'agenda umana e una regia discreta: tu vivi le emozioni, di tutto il resto ci occupiamo noi."
+    cta={{ label: "Richiedi preventivo", href: "/contatti/" }}
+    bottomBlend="var(--color-ink)"
+  />
+
+  <LeadCapture />
+</BaseLayout>

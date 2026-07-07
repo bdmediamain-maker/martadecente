@@ -1,0 +1,77 @@
+---
+// Griglia portfolio filtrabile per categoria (island). Se una sola categoria → niente filtri.
+import PortfolioCard from "@/components/cards/PortfolioCard.astro";
+
+interface Item {
+  slug: string;
+  title: string;
+  category: string;
+  cover?: string;
+}
+interface Props {
+  items: Item[];
+  filterable?: boolean;
+}
+const { items, filterable = false } = Astro.props;
+const categories = [...new Set(items.map((i) => i.category))];
+const showFilters = filterable && categories.length > 1;
+---
+{
+  showFilters && (
+    <div class="mb-10 flex flex-wrap justify-center gap-2" data-pf-filters role="group" aria-label="Filtra per categoria">
+      <button type="button" class="pf-chip rounded-full border border-ink bg-ink px-4 py-2 text-sm font-medium text-bg" data-cat="all" aria-pressed="true">
+        Tutti
+      </button>
+      {categories.map((c) => (
+        <button type="button" class="pf-chip rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-stone-300" data-cat={c} aria-pressed="false">
+          {c}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+<div class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6" data-pf-grid>
+  {
+    items.map((p, i) => (
+      <div class="pf-cell" data-cat={p.category}>
+        <PortfolioCard
+          href={`/portfolio-item/${p.slug}/`}
+          title={p.title}
+          category={p.category}
+          cover={p.cover}
+          loading={i < 6 ? "eager" : "lazy"}
+        />
+      </div>
+    ))
+  }
+</div>
+
+{
+  showFilters && (
+    <script>
+      document.querySelectorAll<HTMLElement>("[data-pf-filters]").forEach((bar) => {
+        const grid = bar.parentElement?.querySelector<HTMLElement>("[data-pf-grid]");
+        const chips = bar.querySelectorAll<HTMLButtonElement>(".pf-chip");
+        chips.forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const cat = chip.dataset.cat;
+            chips.forEach((c) => {
+              const active = c === chip;
+              c.setAttribute("aria-pressed", String(active));
+              c.classList.toggle("bg-ink", active);
+              c.classList.toggle("text-bg", active);
+              c.classList.toggle("border-ink", active);
+              c.classList.toggle("bg-white", !active);
+              c.classList.toggle("text-ink", !active);
+              c.classList.toggle("border-stone-200", !active);
+            });
+            grid?.querySelectorAll<HTMLElement>(".pf-cell").forEach((cell) => {
+              cell.style.display = cat === "all" || cell.dataset.cat === cat ? "" : "none";
+            });
+          });
+        });
+      });
+    </script>
+  )
+}

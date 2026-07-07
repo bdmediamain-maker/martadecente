@@ -1,0 +1,41 @@
+---
+title: "Cake design"
+category: "Corsi"
+date: 2019-11-07
+cover: "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner.jpg"
+gallery:
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-036.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-038.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-042.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-052.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-057.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-060.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-061.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-062.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-064.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-067.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-069.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-073.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-001.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-002.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-004.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-008.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-009.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-012.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-014.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-021.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-023.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-026.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-027.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-028.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-019.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-006.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-045.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-035.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-030.jpg"
+  - "/src/assets/portfolio/cake-design/Corso-Marta-Decente-wedding-planner-034.jpg"
+lang: "it"
+todo: true
+---
+
+{{TODO-cliente}} — descrizione da completare.

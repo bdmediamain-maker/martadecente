@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Font self-hosted (no Google Fonts esterno: perf + GDPR) */
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/reenie-beanie/400.css";
+
+/* ============================================================
+   Design tokens — "Soft Pastel" (brief v2 §4)
+   ⚠️ Corallo #FFB7B2 SOLO decorativo (blob/forme) — MAI su testo.
+   CTA primaria + testo = ink #292524. Muted #78716C solo per meta.
+   ============================================================ */
+@theme {
+  --color-bg: #fdfcf8; /* crema calda (page background) */
+  --color-sage: #f7edea; /* superfici alternate — neutro caldo blush (niente verde) */
+  --color-lavender: #efedf4; /* superfici alternate */
+  --color-coral: #ffb7b2; /* ACCENTO decorativo — mai testo */
+  --color-ink: #292524; /* soft-black: testo + CTA */
+  --color-muted: #78716c; /* secondari / meta */
+  --color-blob-rose: #ffe4e1;
+  --color-blob-lav: #e6e6fa;
+
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-hand: "Reenie Beanie", cursive;
+
+  --radius-card: 1.5rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-2xl: 4rem;
+
+  --shadow-soft: 0 4px 20px -2px rgb(0 0 0 / 0.05);
+
+  /* type scale fluida */
+  --text-display: clamp(2.75rem, 8vw, 6rem);
+  --text-h2: clamp(2rem, 5vw, 3.5rem);
+  --text-h3: clamp(1.5rem, 3vw, 2.25rem);
+  --text-lead: 1.375rem;
+  --text-body: 1.0625rem;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis gestisce lo scroll */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.025em; /* sentence case, mai uppercase */
+  line-height: 1.08;
+}
+
+/* accento a mano — usare con parsimonia (hero 1 parola + firme) */
+.font-hand {
+  font-family: var(--font-hand);
+  letter-spacing: 0;
+}
+
+/* focus visibile per a11y (guardrail contrasto) */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* reveal-on-scroll: stato iniziale (GSAP toglie .is-revealed → visibile) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  will-change: transform, opacity;
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* selezione testo pastello */
+::selection {
+  background: var(--color-blob-rose);
+  color: var(--color-ink);
+}
+
+/* ============================================================
+   prefers-reduced-motion: niente reveal/float/scale (guardrail #3)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

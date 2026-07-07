@@ -1,0 +1,102 @@
+---
+// Card portfolio — animazione: TILT 3D + SPOTLIGHT corallo che segue il cursore.
+// cover 4:5, radius-card, shadow-soft; hover zoom + overlay + reveal titolo.
+import { Image } from "astro:assets";
+import { portfolioImage } from "@/lib/images";
+
+interface Props {
+  href: string;
+  title: string;
+  category: string;
+  cover?: string;
+  loading?: "lazy" | "eager";
+  class?: string;
+}
+const { href, title, category, cover, loading = "lazy", class: className = "" } = Astro.props;
+const img = portfolioImage(cover);
+---
+<a
+  href={href}
+  class={`pf-tilt group relative block overflow-hidden rounded-[var(--radius-card)] bg-sage shadow-soft ${className}`}
+  data-reveal
+  data-tilt
+>
+  <div class="aspect-[4/5] overflow-hidden">
+    {
+      img ? (
+        <Image
+          src={img}
+          alt={`${title} — ${category}`}
+          widths={[400, 600, 800]}
+          sizes="(max-width: 768px) 90vw, 380px"
+          loading={loading}
+          class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+        />
+      ) : (
+        <div class="grid h-full w-full place-items-center bg-lavender text-sm text-muted">
+          Immagine in arrivo
+        </div>
+      )
+    }
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+      aria-hidden="true"
+    >
+    </div>
+    <!-- spotlight corallo che segue il cursore -->
+    <span
+      class="pf-spot pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light transition-opacity duration-300 group-hover:opacity-100"
+      aria-hidden="true"
+    ></span>
+  </div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+    <span class="text-xs font-medium uppercase tracking-[0.12em] text-white/80">{category}</span>
+    <h3 class="mt-1 text-lg font-medium leading-snug text-white">{title}</h3>
+  </div>
+</a>
+
+<style>
+  .pf-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+  .pf-spot {
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 183, 178, 0.55),
+      transparent 45%
+    );
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-tilt {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-tilt]").forEach((card) => {
+    const spot = card.querySelector<HTMLElement>(".pf-spot");
+    const onMove = (e: PointerEvent) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      if (spot) {
+        spot.style.setProperty("--mx", `${px * 100}%`);
+        spot.style.setProperty("--my", `${py * 100}%`);
+      }
+      if (!reduce) {
+        const rx = (0.5 - py) * 8; // gradi
+        const ry = (px - 0.5) * 10;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+      }
+    };
+    const reset = () => {
+      card.style.transform = "";
+    };
+    card.addEventListener("pointermove", onMove);
+    card.addEventListener("pointerleave", reset);
+  });
+</script>

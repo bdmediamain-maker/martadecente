@@ -1,0 +1,41 @@
+---
+title: "Respirando Parigi con Angela e Rosario"
+category: "Wedding"
+date: 2020-10-31
+cover: "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/new-copertina-respirando-parigi.jpg"
+gallery:
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_14.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_8.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_4.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_15.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_9.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_2.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_3.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_13.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_21.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_7.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_16.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_12.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_5.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_11.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_6.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_17.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_18.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_26.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_27.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_24.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_25.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_10.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_22.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_23.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_28.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_19.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi_20.jpg"
+  - "/src/assets/portfolio/respirando-parigi-con-angela-e-rosario/Matrimonio-Respirando-Parigi-29.jpg"
+excerpt: "Respirando Parigi con Angela e rosario, giovani sposi che hanno scelto di vivere un romanticissimo viaggio tra emozioni e incantevoli atmosfere."
+lang: "it"
+todo: true
+---
+
+{{TODO-cliente}} — descrizione da completare.

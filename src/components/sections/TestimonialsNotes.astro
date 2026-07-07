@@ -1,0 +1,63 @@
+---
+// Testimonial (NoteCard ×7). Con `image` → sfondo foto + velo scuro + titolo chiaro (le card
+// bianche risaltano); bordi sfumati per fondersi. Senza → superficie lavanda (fallback).
+import Section from "@/components/ui/Section.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import NoteCard from "@/components/cards/NoteCard.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { testimonials } from "@/data/content";
+
+interface Props {
+  image?: ImageMetadata;
+  imageAlt?: string;
+  topBlend?: string;
+  bottomBlend?: string;
+}
+const {
+  image,
+  imageAlt,
+  topBlend = "var(--color-bg)",
+  bottomBlend = "var(--color-bg)",
+} = Astro.props;
+
+// rotazione alternata leggera ±1° per l'effetto "bigliettini"
+const tilt = (i: number) => (i % 2 === 0 ? -1 : 1);
+---
+{
+  image ? (
+    <section class="relative overflow-hidden py-20 md:py-28">
+      <Image
+        src={image}
+        alt={imageAlt ?? "Un matrimonio firmato Marta Decente"}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover object-top"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/68 to-ink/70" aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 md:h-28" style={`background:linear-gradient(to bottom, ${topBlend}, transparent)`} aria-hidden="true" />
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 md:h-28" style={`background:linear-gradient(to top, ${bottomBlend}, transparent)`} aria-hidden="true" />
+
+      <div class="relative z-10 mx-auto max-w-6xl px-5 md:px-8">
+        <div class="text-center text-bg" data-reveal>
+          <span class="inline-block text-sm font-medium uppercase tracking-[0.12em] text-white/80">Testimonials</span>
+          <h2 class="mt-3 tracking-tight" style="font-size:var(--text-h2)">Le parole di chi ci ha scelto</h2>
+        </div>
+        <div class="mx-auto mt-12 grid max-w-4xl items-stretch gap-6 sm:grid-cols-2">
+          {testimonials.map((t, i) => <NoteCard quote={t.quote} name={t.name} tilt={tilt(i)} />)}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <Section bg="lavender">
+      <div class="text-center" data-reveal>
+        <Eyebrow>Testimonials</Eyebrow>
+        <h2 class="mt-3 tracking-tight" style="font-size:var(--text-h2)">Le parole di chi ci ha scelto</h2>
+      </div>
+      <div class="mx-auto mt-12 grid max-w-4xl items-stretch gap-6 sm:grid-cols-2">
+        {testimonials.map((t, i) => <NoteCard quote={t.quote} name={t.name} tilt={tilt(i)} />)}
+      </div>
+    </Section>
+  )
+}

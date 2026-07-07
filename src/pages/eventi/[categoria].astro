@@ -1,0 +1,64 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Section from "@/components/ui/Section.astro";
+import PortfolioGrid from "@/components/sections/PortfolioGrid.astro";
+import LeadCapture from "@/components/sections/LeadCapture.astro";
+import PhotoBand from "@/components/sections/PhotoBand.astro";
+import { getByCategory, toCardItem, categoryCoverKey, EVENT_CATEGORY_MAP } from "@/lib/portfolio";
+import { portfolioImage } from "@/lib/images";
+
+export async function getStaticPaths() {
+  return Object.keys(EVENT_CATEGORY_MAP).map((categoria) => ({ params: { categoria } }));
+}
+
+const { categoria } = Astro.params;
+const meta = EVENT_CATEGORY_MAP[categoria!];
+const items = (await getByCategory(meta.category)).map(toCardItem);
+const heroImg = portfolioImage(await categoryCoverKey(meta.category, 0));
+const bandImg = portfolioImage(await categoryCoverKey(meta.category, 1));
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Events", href: "/eventi/eventi-mondani/" },
+  { name: meta.label, href: `/eventi/${categoria}/` },
+];
+---
+<BaseLayout title={meta.label} description={meta.lead}>
+  <PageHeader
+    eyebrow="Events"
+    title={meta.title}
+    lead={meta.lead}
+    crumbs={crumbs}
+    image={heroImg}
+    imageAlt={meta.title}
+  />
+
+  <Section bg="bg">
+    <p class="mx-auto mb-10 max-w-2xl text-center text-sm text-muted" data-reveal>
+      {"{{TODO-cliente}}"}: intro breve dedicata a questa categoria (facoltativa).
+    </p>
+    {
+      items.length > 0 ? (
+        <PortfolioGrid items={items} />
+      ) : (
+        <p class="text-center text-muted">Le schede saranno disponibili a breve.</p>
+      )
+    }
+  </Section>
+
+  {
+    bandImg && (
+      <PhotoBand
+        image={bandImg}
+        imageAlt={meta.title}
+        eyebrow="Il tuo evento"
+        title="Rendiamo indimenticabile ogni occasione"
+        text="Location, allestimenti, luci, catering e regia: tu festeggi, al resto pensiamo noi."
+        cta={{ label: "Richiedi preventivo", href: "/contatti/" }}
+        bottomBlend="var(--color-ink)"
+      />
+    )
+  }
+
+  <LeadCapture />
+</BaseLayout>

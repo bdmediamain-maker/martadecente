@@ -1,0 +1,36 @@
+---
+title: "Green Flash per Maria Grazia e Roberto"
+category: "Wedding"
+date: 2019-10-01
+cover: "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/copertina-matrimonio-maria-grazia-e-roberto.jpg"
+gallery:
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0013.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-001.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0015.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0016.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0010.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0014.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-005-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-008-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-007-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-004-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-014-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0001.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0020.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0006.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-016.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-009-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-002-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-006-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0007.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-010-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-011-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-012-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-013-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-003-1.jpg"
+  - "/src/assets/portfolio/green-flash-per-maria-grazia-e-roberto/matrimonio-Maria-Grazia-Roberto-0009.jpg"
+excerpt: "Nozze raffinate ed eleganti grazie ai rivestimenti in seta e al bianco dei fiori presente nelle colonne e nel tappeto floreale lungo la navata centrale."
+lang: "it"
+---
+
+Maria Grazia e Roberto sposi, e la chiesa diventa un giardino fiorito!!! Un progetto in Green Flash arricchito dall’eleganza e raffinatezza del bianco puro delle ortensie, del tappeto e della seta utilizzata per il rivestimento dei banchi. Per solennizzare l’ingresso della Chiesa Madre di Misilmeri intitolata a San Giovanni Battista , sono state create delle imponenti colonne con ortensie bianche e vari fiori per dare l’effetto Green Flash. Lungo la navata centrale, tappeto floreale che richiama le composizioni delle colonne e dell’Altare Maggiore. A completare l’allestimento del sagrato della Chiesa, un tappeto bianco steso sulla scalinata, con composizioni floreali lungo le file laterali. I festeggiamenti si sono tenuti presso la Terrazza del sofisticato “Castello di Solanto”, godendo dell’impareggiabile vista sul tratto di costa prospiciente l’amena cittadina di Santa Flavia. Il cristallo ne fa da padrone con imponenti candelabri posti a centrotavola e raffinati calici, creando un effetto di gran classe. Serata all’insegna del divertimento grazie alla professionalità del gruppo musicale che ha eseguito musica soul swing. Tanti momenti simpatici come la decorazione della torta LIVE realizzata da Marta Decente. Un tocco di rosa cipria lo ritroviamo nel nastrino in raso dei sacchetti portaconfetti in lino donati agli agli ospiti a fine ricevimento.

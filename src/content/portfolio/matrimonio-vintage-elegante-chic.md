@@ -1,0 +1,41 @@
+---
+title: "Matrimonio Vintage Elegante Chic"
+category: "Wedding"
+date: 2020-07-25
+cover: "/src/assets/portfolio/matrimonio-vintage-elegante-chic/copertina-matrimonio-vintage-chic.jpg"
+gallery:
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-10.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonioelegante-chic-18.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-08.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-09.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-07.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-21.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-06.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-19.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage.chic-17.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-27.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-04.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio.elegante-chic-.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-5.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-26.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-25.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-30.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-28.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-29.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-02.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-03.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-20.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-22.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-23.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-vintage-chic-24.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-14.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-13.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-11.jpg"
+  - "/src/assets/portfolio/matrimonio-vintage-elegante-chic/matrimonio-elegante-chic-12.jpg"
+excerpt: "Esclusivo matrimonio tenutosi a Villa Schippi a Capo d'orlando. Marta Decente ha curato l'intera organizzazione, non tralasciando nulla al caso."
+lang: "it"
+todo: true
+---
+
+{{TODO-cliente}} — descrizione da completare.

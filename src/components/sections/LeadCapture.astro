@@ -1,0 +1,125 @@
+---
+// LeadCapture: CTA con form email (Formspree). Con `image` → sfondo foto + velo scuro + testo
+// chiaro (stile CTA), bordi sfumati per fondersi. Senza → superficie sage + blob (fallback).
+import BackgroundBlobs from "@/components/fx/BackgroundBlobs.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { leadCapture } from "@/data/content";
+import { site } from "@/data/site";
+import { portfolioImage } from "@/lib/images";
+import { categoryCoverKey } from "@/lib/portfolio";
+
+interface Props {
+  image?: ImageMetadata;
+  imageAlt?: string;
+  topBlend?: string;
+  bottomBlend?: string;
+  plain?: boolean; // forza la superficie sage (niente foto)
+}
+const {
+  image,
+  imageAlt,
+  topBlend = "var(--color-ink)",
+  bottomBlend = "var(--color-ink)",
+  plain = false,
+} = Astro.props;
+// immagine di default (sfondo foto stile CTA) se non passata e non `plain`
+const resolvedImage = plain ? undefined : (image ?? portfolioImage(await categoryCoverKey("Wedding", 3)));
+const dark = !!resolvedImage;
+---
+<section class={`relative overflow-hidden py-20 md:py-28 ${dark ? "" : "bg-sage"}`}>
+  {
+    dark ? (
+      <>
+        <Image
+          src={resolvedImage!}
+          alt={imageAlt ?? "Organizza il tuo evento con Marta Decente"}
+          widths={[768, 1280, 1920]}
+          sizes="100vw"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover object-top"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/70 to-ink/72" aria-hidden="true" />
+        <div class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 md:h-28" style={`background:linear-gradient(to bottom, ${topBlend}, transparent)`} aria-hidden="true" />
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 md:h-28" style={`background:linear-gradient(to top, ${bottomBlend}, transparent)`} aria-hidden="true" />
+      </>
+    ) : (
+      <BackgroundBlobs
+        blobs={[
+          { color: "var(--color-blob-rose)", size: "380px", top: "-10%", left: "6%", delay: "0s" },
+          { color: "var(--color-blob-lav)", size: "420px", bottom: "-20%", right: "4%", delay: "-2.5s" },
+        ]}
+      />
+    )
+  }
+  <div class="relative z-10 mx-auto max-w-xl px-5 text-center">
+    <div
+      class={`mx-auto grid h-14 w-14 place-items-center rounded-2xl ${dark ? "border border-white/20 bg-white/10 backdrop-blur-sm" : "bg-ink"}`}
+      data-reveal
+    >
+      <span class="relative">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="text-bg">
+          <path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+        <span class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-coral"></span>
+      </span>
+    </div>
+    <h2 class={`mt-6 tracking-tight ${dark ? "text-bg" : ""}`} style="font-size:var(--text-h2)" data-reveal>{leadCapture.title}</h2>
+    <p class={`mx-auto mt-3 max-w-md ${dark ? "text-white/75" : "text-muted"}`} data-reveal>{leadCapture.subtitle}</p>
+
+    <form
+      class="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
+      action={site.formspree.contact}
+      method="POST"
+      data-lead-form
+    >
+      <label class="sr-only" for="lead-email">La tua email</label>
+      <input
+        id="lead-email"
+        type="email"
+        name="email"
+        required
+        placeholder="La tua email"
+        class="flex-1 rounded-full border border-stone-200 bg-stone-50 px-6 py-4 text-ink placeholder:text-stone-400 focus:border-ink focus:outline-none"
+      />
+      <input type="hidden" name="_subject" value="Nuova richiesta dal sito (LeadCapture)" />
+      <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button
+        type="submit"
+        class={`rounded-full px-8 py-4 font-medium transition-transform duration-300 hover:scale-[1.04] ${dark ? "bg-bg text-ink" : "bg-ink text-bg"}`}
+      >
+        Richiedi
+      </button>
+    </form>
+    <p class={`mt-3 text-xs ${dark ? "text-white/60" : "text-stone-400"}`}>
+      Oppure scrivici su <a href={`https://wa.me/${site.whatsapp}`} class={`underline ${dark ? "hover:text-white" : "hover:text-ink"}`}>WhatsApp</a>.
+    </p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-lead-form]").forEach((form) => {
+    form.addEventListener("submit", async (e) => {
+      const action = form.getAttribute("action") || "";
+      if (action.includes("REPLACE_")) return; // endpoint non ancora configurato → invio classico
+      e.preventDefault();
+      const btn = form.querySelector("button[type=submit]") as HTMLButtonElement;
+      const original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Invio…";
+      try {
+        const res = await fetch(action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (res.ok) {
+          form.innerHTML = '<p class="w-full rounded-full bg-white px-6 py-4 text-center text-ink">Grazie! Ti ricontattiamo presto. 💌</p>';
+        } else {
+          btn.disabled = false;
+          btn.textContent = original;
+          alert("Ops, qualcosa è andato storto. Riprova o scrivici su WhatsApp.");
+        }
+      } catch {
+        btn.disabled = false;
+        btn.textContent = original;
+      }
+    });
+  });
+</script>

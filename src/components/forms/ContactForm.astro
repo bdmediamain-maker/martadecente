@@ -1,0 +1,57 @@
+---
+// ContactForm reale (Formspree). Campi: Nome, Email, Telefono, Messaggio. Validazione +
+// stato successo accessibili. Input rounded-full bg-stone-50, submit dark.
+import { site } from "@/data/site";
+---
+<form
+  class="flex flex-col gap-4"
+  action={site.formspree.contact}
+  method="POST"
+  novalidate
+  data-ajax-form
+  aria-describedby="contact-status"
+>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="c-name" class="mb-1.5 block text-sm font-medium">Nome e cognome *</label>
+      <input id="c-name" name="nome" type="text" required autocomplete="name"
+        class="w-full rounded-full border border-stone-200 bg-stone-50 px-5 py-3.5 focus:border-ink focus:outline-none" />
+    </div>
+    <div>
+      <label for="c-email" class="mb-1.5 block text-sm font-medium">Email *</label>
+      <input id="c-email" name="email" type="email" required autocomplete="email"
+        class="w-full rounded-full border border-stone-200 bg-stone-50 px-5 py-3.5 focus:border-ink focus:outline-none" />
+    </div>
+  </div>
+  <div>
+    <label for="c-phone" class="mb-1.5 block text-sm font-medium">Telefono</label>
+    <input id="c-phone" name="telefono" type="tel" autocomplete="tel"
+      class="w-full rounded-full border border-stone-200 bg-stone-50 px-5 py-3.5 focus:border-ink focus:outline-none" />
+  </div>
+  <div>
+    <label for="c-msg" class="mb-1.5 block text-sm font-medium">Messaggio *</label>
+    <textarea id="c-msg" name="messaggio" rows="5" required
+      class="w-full rounded-3xl border border-stone-200 bg-stone-50 px-5 py-3.5 focus:border-ink focus:outline-none"></textarea>
+  </div>
+
+  <label class="flex items-start gap-2 text-sm text-muted">
+    <input type="checkbox" name="privacy" required class="mt-1" />
+    <span>Ho letto la <a href="/privacy/" class="underline hover:text-ink">privacy policy</a> e acconsento al trattamento dei dati. *</span>
+  </label>
+
+  <input type="hidden" name="_subject" value="Nuovo messaggio dal sito — Contatti" />
+  <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="mt-2 flex items-center gap-4">
+    <button type="submit"
+      class="rounded-full bg-ink px-8 py-4 font-medium text-bg transition-transform duration-300 hover:scale-[1.03] disabled:opacity-60">
+      Contattaci
+    </button>
+    <p id="contact-status" role="status" aria-live="polite" class="text-sm text-muted"></p>
+  </div>
+</form>
+
+<script>
+  import { attachFormspree } from "@/lib/forms.client.ts";
+  document.querySelectorAll<HTMLFormElement>("[data-ajax-form]").forEach((f) => attachFormspree(f));
+</script>

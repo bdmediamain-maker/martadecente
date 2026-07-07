@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import MagazineList from "@/components/sections/MagazineList.astro";
+import { getPosts, getCategories, catSlug } from "@/lib/blog";
+
+export async function getStaticPaths() {
+  const cats = await getCategories();
+  return cats.map((c) => ({ params: { categoria: c.slug }, props: { name: c.name } }));
+}
+
+const { categoria } = Astro.params;
+const { name } = Astro.props;
+const all = await getPosts();
+const posts = all.filter((p) => p.data.categories.some((c) => catSlug(c) === categoria));
+const categories = await getCategories();
+const latest = all.slice(0, 4);
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Magazine", href: "/magazine/" },
+  { name, href: `/magazine/categoria/${categoria}/` },
+];
+---
+<BaseLayout title={`Magazine — ${name}`} description={`Articoli nella categoria ${name} dal magazine di Marta Decente.`}>
+  <PageHeader eyebrow="Magazine" title={name} crumbs={crumbs} />
+  <MagazineList posts={posts} latest={latest} categories={categories} />
+</BaseLayout>

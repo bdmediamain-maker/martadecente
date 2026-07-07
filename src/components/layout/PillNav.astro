@@ -1,0 +1,91 @@
+---
+// Barra pill flottante: bg bianco 70% + backdrop-blur 20px; logo circolare corallo con
+// punto bianco; link 14px Outfit Medium; CTA pill dark stone. Mobile width calc(100%-32px).
+import { nav, primaryCta, site } from "@/data/site";
+import { Image } from "astro:assets";
+import logo from "@/assets/site/logo.png";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, ""));
+---
+<header class="fixed inset-x-0 top-0 z-40">
+  <div class="mx-auto mt-3 flex w-[calc(100%-32px)] max-w-6xl items-center justify-between gap-4 rounded-full border border-white/40 bg-white/70 px-3 py-2 shadow-soft backdrop-blur-[20px] md:mt-4 md:px-4">
+    <!-- Logo originale -->
+    <a href="/" class="flex items-center pl-1.5" aria-label={`${site.name} — home`}>
+      <Image src={logo} alt={`${site.name} — Wedding & Events Planner`} widths={[120, 180]} class="h-9 w-auto md:h-10" loading="eager" />
+    </a>
+
+    <!-- Nav desktop -->
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Principale">
+      {
+        nav.map((item) =>
+          item.children ? (
+            <div class="group relative">
+              <button
+                type="button"
+                class={`flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-stone-100 ${
+                  isActive(item.href) ? "text-ink" : "text-stone-600"
+                }`}
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                {item.label}
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <ul class="min-w-56 rounded-lg border border-stone-200 bg-white p-1.5 shadow-soft">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        class="block rounded-md px-3 py-2 text-sm text-stone-600 transition-colors hover:bg-stone-100 hover:text-ink"
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class={`rounded-full px-3 py-2 text-sm font-medium transition-colors hover:bg-stone-100 ${
+                isActive(item.href) ? "text-ink" : "text-stone-600"
+              }`}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          )
+        )
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <!-- CTA dark (desktop) -->
+      <a
+        href={primaryCta.href}
+        class="hidden rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg transition-transform duration-300 hover:scale-[1.04] md:inline-flex"
+      >
+        {primaryCta.label}
+      </a>
+      <!-- Trigger mobile (l'overlay è in BaseLayout, fuori dal backdrop-blur) -->
+      <button
+        type="button"
+        id="mm-open"
+        class="grid h-10 w-10 place-items-center rounded-full hover:bg-stone-100 lg:hidden"
+        aria-label="Apri menu"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

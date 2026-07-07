@@ -1,0 +1,42 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Section from "@/components/ui/Section.astro";
+import { site } from "@/data/site";
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Privacy & Cookie", href: "/privacy/" },
+];
+---
+<BaseLayout title="Privacy & Cookie Policy" noindex>
+  <PageHeader eyebrow="Informativa" title="Privacy & Cookie Policy" crumbs={crumbs} />
+  <Section bg="bg">
+    <div class="prose-md mx-auto max-w-3xl space-y-5 leading-relaxed text-stone-700">
+      <p class="rounded-2xl border border-dashed border-stone-300 bg-white px-5 py-3 text-sm text-muted">
+        {"{{TODO-cliente}}"}: testo legale definitivo da fornire (titolare, finalità, base giuridica,
+        conservazione, diritti dell'interessato, elenco cookie). Bozza operativa di seguito.
+      </p>
+      <h2 class="text-xl font-semibold tracking-tight">Titolare del trattamento</h2>
+      <p>{site.legalName} — {site.address.full}. P.IVA {site.vat}. Email: <a href={`mailto:${site.email}`} class="underline">{site.email}</a>.</p>
+
+      <h2 class="text-xl font-semibold tracking-tight">Dati raccolti</h2>
+      <p>
+        Tramite i moduli di contatto e iscrizione ai corsi raccogliamo i dati che scegli di
+        comunicarci (nome, email, telefono, messaggio) al solo fine di rispondere alle tue richieste.
+      </p>
+
+      <h2 class="text-xl font-semibold tracking-tight">Cookie</h2>
+      <p>
+        Il sito utilizza cookie tecnici necessari al funzionamento e, previo consenso, strumenti di
+        misurazione anonima. Puoi gestire le preferenze dal banner iniziale.
+      </p>
+
+      <h2 class="text-xl font-semibold tracking-tight">I tuoi diritti</h2>
+      <p>
+        Puoi richiedere in ogni momento accesso, rettifica o cancellazione dei tuoi dati scrivendo a
+        <a href={`mailto:${site.email}`} class="underline"> {site.email}</a>.
+      </p>
+    </div>
+  </Section>
+</BaseLayout>

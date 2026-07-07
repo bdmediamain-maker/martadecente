@@ -1,0 +1,61 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Section from "@/components/ui/Section.astro";
+import PortfolioGrid from "@/components/sections/PortfolioGrid.astro";
+import LeadCapture from "@/components/sections/LeadCapture.astro";
+import PhotoBand from "@/components/sections/PhotoBand.astro";
+import { getByCategory, toCardItem, categoryCoverKey } from "@/lib/portfolio";
+import { portfolioImage } from "@/lib/images";
+
+const items = (await getByCategory("Wedding")).map(toCardItem);
+const heroImg = portfolioImage(await categoryCoverKey("Wedding", 0));
+const bandImg = portfolioImage(await categoryCoverKey("Wedding", 3));
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Wedding", href: "/wedding/" },
+];
+---
+<BaseLayout
+  title="Matrimoni — Wedding"
+  description="I matrimoni firmati Marta Decente in Sicilia: stili, allestimenti e storie di coppie che hanno scelto di sognare in grande."
+>
+  <PageHeader
+    eyebrow="Wedding"
+    title="Ogni matrimonio, una storia unica"
+    crumbs={crumbs}
+    image={heroImg}
+    imageAlt="Matrimonio firmato Marta Decente"
+  />
+
+  <Section bg="bg">
+    <div class="mx-auto mb-12 max-w-3xl text-pretty leading-relaxed text-stone-700" style="font-size:1.075rem" data-reveal>
+      {/* intro da validare col cliente */}
+      <p>
+        Dallo stile barocco siciliano ai matrimoni total white sul mare, ogni allestimento nasce
+        dall'ascolto della coppia. Sfoglia i nostri lavori: dietro ogni fotografia c'è un giorno
+        pensato nei minimi dettagli.
+      </p>
+      <p class="mt-3 text-sm text-muted">{"{{TODO-cliente}}"}: confermare/riscrivere il testo introduttivo.</p>
+    </div>
+    {
+      items.length > 0 ? (
+        <PortfolioGrid items={items} />
+      ) : (
+        <p class="text-center text-muted">Le schede saranno disponibili a breve.</p>
+      )
+    }
+  </Section>
+
+  <PhotoBand
+    image={bandImg}
+    imageAlt="Dettaglio di un allestimento nuziale"
+    eyebrow="Il tuo stile"
+    title="Dallo stile barocco al total white sul mare"
+    text="Ogni allestimento nasce dall'ascolto della coppia. Raccontaci come immagini il tuo giorno."
+    cta={{ label: "Richiedi preventivo", href: "/contatti/" }}
+    bottomBlend="var(--color-ink)"
+  />
+
+  <LeadCapture />
+</BaseLayout>

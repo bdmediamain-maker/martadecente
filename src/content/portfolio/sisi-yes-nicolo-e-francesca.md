@@ -1,0 +1,38 @@
+---
+title: "Sì,sì. Yes.! Nicolò e Francesca"
+category: "Wedding"
+date: 2019-10-03
+cover: "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani.jpg"
+gallery:
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-008-1.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-007-1.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-010.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-003-1.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-025.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-002.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-004-1.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-005-1.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-022.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-017.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-027.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-011-1.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-011.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-019.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-008.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-009.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-015-1.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-023.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-024.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-007.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-006.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-001.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-010-1.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-013.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-021.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/matrimonio-villa-trapani-014.jpg"
+  - "/src/assets/portfolio/sisi-yes-nicolo-e-francesca/SI-SI-YES-001.jpg"
+excerpt: "Matrimonio dal gusto moderno a bordo piscina nella lussuosa Villa Trapanese. Musica di classe con il primo pianista del Teatro Massimo e la cantante lirica."
+lang: "it"
+---
+
+La cerimonia religiosa tenutasi presso la Chiesa di Sant’Orsola, ad Erice, deliziata da canti gregoriani, strumenti musicali, organo violino e soprano. La lussuosa villa “Sans Souci”, a Trapani dal design moderno, come cornice per un raffinato matrimonio a bordo piscina. Raffinate composizioni di lisianthus, accostati ad arredi esclusivi all’insegna del “total white in stile minimal”… Dettagli equilibrati ed accostamenti coerenti con lo stile generale dell’ambiente circostante. Divanetti “unici” firmati da grandi stilisti, dove poter sorseggiare un long drink a bordo piscina, tavoli apparecchiati sul prato adornati con candelabri in rame, chiccherosi punti d’appoggio in diversi angoli della location, sofisticata cena servita al buffet, accostata ad una distinta confettata e altri esclusivi divanetti disposti sotto un prestigioso gazebo con tende di copertura laterali, Tutto possiede lo stesso comun denominatore: IL BIANCO!!! Party esclusivo e musica di classe in occasione di questo matrimonio con la prestigiosa presenza del Primo pianista, Pasquale Lo Cascio, del nostro magnifico Teatro Massimo e la stimata cantante lirica Sanam Ighami, un Gruppo cubano e Dj Madame Betty star.

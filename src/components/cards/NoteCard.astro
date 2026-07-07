@@ -1,0 +1,48 @@
+---
+// Testimonial "bigliettino": card bianca, leggera rotazione ±1°, firma = linea 32px + Reenie 24px.
+// Il wrapper esterno gestisce il reveal (GSAP anima translateY/opacity); la rotazione vive sulla
+// <figure> interna → così l'inclinazione non viene azzerata dall'animazione (fix "smezzate"/tilt perso).
+import HandAccent from "@/components/ui/HandAccent.astro";
+interface Props {
+  quote: string;
+  name: string;
+  tilt?: number; // gradi rotazione
+  class?: string;
+}
+const { quote, name, tilt = -1, class: className = "" } = Astro.props;
+---
+<div class={`h-full ${className}`} data-reveal>
+  <figure
+    class="note-card relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-stone-100 bg-white p-7 shadow-soft transition-[transform,box-shadow] duration-300 hover:rotate-0 hover:-translate-y-1 hover:shadow-[0_18px_40px_-12px_rgba(41,37,36,0.15)]"
+    style={`transform: rotate(${tilt}deg);`}
+  >
+    <!-- virgoletta gigante decorativa -->
+    <span
+      class="pointer-events-none absolute -right-1 -top-8 select-none font-hand text-[7rem] leading-none transition-all duration-500"
+      aria-hidden="true"
+      data-quote-mark
+      >”</span
+    >
+    <blockquote class="relative z-10 flex-1 text-[1.0625rem] leading-relaxed text-stone-700">
+      <p>“{quote}”</p>
+    </blockquote>
+    <figcaption class="relative z-10 mt-5 flex items-center gap-3">
+      <span class="block h-px w-8 bg-stone-300" aria-hidden="true"></span>
+      <HandAccent class="text-[24px] text-muted">{name}</HandAccent>
+    </figcaption>
+  </figure>
+</div>
+
+<style>
+  [data-quote-mark] {
+    color: transparent;
+    transform: scale(0.85) rotate(-6deg);
+    opacity: 0;
+  }
+  .note-card:hover [data-quote-mark] {
+    color: color-mix(in srgb, var(--color-coral) 40%, transparent);
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+</style>
+

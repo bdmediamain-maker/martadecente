@@ -1,0 +1,30 @@
+{
+  "name": "martadecente",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Sito statico Marta Decente — wedding & events planner, Palermo (rebuild BD Media)",
+  "scripts": {
+    "dev": "astro dev --port 3040",
+    "start": "astro dev --port 3040",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@fontsource/outfit": "^5.1.1",
+    "@fontsource/reenie-beanie": "^5.1.0",
+    "astro": "^5.1.1",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.18",
+    "ogl": "^1.0.11",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@tailwindcss/vite": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2"
+  }
+}

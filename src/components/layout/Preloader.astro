@@ -1,0 +1,106 @@
+---
+// Mini-caricamento iniziale: velo crema + logo + linea corallo che si riempie, poi dissolve.
+// Solo 1 volta per sessione (sessionStorage). Breve e non bloccante (parte su DOMContentLoaded,
+// non aspetta il video). prefers-reduced-motion → istantaneo. Failsafe: rimosso comunque.
+---
+<div id="preloader" aria-hidden="true">
+  <div class="pl-inner">
+    <img src="/assets/logo.png" alt="" width="150" height="90" class="pl-logo" fetchpriority="high" />
+    <div class="pl-track"><span class="pl-bar"></span></div>
+  </div>
+</div>
+
+<style>
+  #preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    background: var(--color-bg);
+    transition: opacity 0.35s ease;
+  }
+  #preloader.is-hidden {
+    opacity: 0;
+  }
+  html.preloaded #preloader {
+    display: none;
+  }
+  .pl-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+  }
+  .pl-logo {
+    width: 150px;
+    height: auto;
+    opacity: 0;
+    animation: pl-fade 0.4s ease forwards;
+  }
+  .pl-track {
+    width: 140px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: rgba(120, 113, 108, 0.18);
+  }
+  .pl-bar {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, var(--color-coral) 60%, var(--color-coral));
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: pl-fill 0.5s ease forwards;
+  }
+  @keyframes pl-fade {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pl-fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pl-logo {
+      animation: none;
+      opacity: 1;
+    }
+    .pl-bar {
+      animation: none;
+      transform: scaleX(1);
+    }
+    #preloader {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const el = document.getElementById("preloader");
+  if (el) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const MIN = reduce ? 150 : 500;
+    const t0 = performance.now();
+    let removed = false;
+    const done = () => {
+      if (removed) return;
+      removed = true;
+      try {
+        sessionStorage.setItem("md-preloaded", "1");
+      } catch {}
+      el.classList.add("is-hidden");
+      const hide = () => (el.style.display = "none");
+      el.addEventListener("transitionend", hide, { once: true });
+      setTimeout(hide, 650); // failsafe se transitionend non scatta
+    };
+    const trigger = () => setTimeout(done, Math.max(0, MIN - (performance.now() - t0)));
+    if (document.readyState !== "loading") trigger();
+    else document.addEventListener("DOMContentLoaded", trigger, { once: true });
+    setTimeout(done, 3500); // failsafe assoluto
+  }
+</script>

@@ -1,0 +1,37 @@
+---
+title: "Bridal Styling"
+category: "Corsi"
+date: 2020-01-05
+cover: "/src/assets/portfolio/bridal-styling/Corso-Marta-Decente-con-PHOS.jpg"
+gallery:
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-1.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-2.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-3.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-4.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-5.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-6.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-7-scaled.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-8.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-9.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-10.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-11-scaled.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-12.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-13.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-14-scaled.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-15.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-16-scaled.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-17.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-18.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-19.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-20.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-21.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-22.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-23.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-24.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-25.jpg"
+  - "/src/assets/portfolio/bridal-styling/Corso-con-LeGi-di-Valentino-26-scaled.jpg"
+excerpt: "Bridal Styling è un corso tenuto da Marta Decente in collaborazione con l'Atelier Palermitano \"Le.Gi. Di Valentino\" presso Villa Boscogrande."
+lang: "it"
+---
+
+Corso tenuto da Marta Decente in collaborazione con l’Atelier Palermitano “Le.Gi. Di Valentino” presso Villa Boscogrande.

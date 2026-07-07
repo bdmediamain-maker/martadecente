@@ -1,0 +1,136 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/ui/Section.astro";
+import Breadcrumb from "@/components/ui/Breadcrumb.astro";
+import Lightbox from "@/components/ui/Lightbox.astro";
+import PortfolioCard from "@/components/cards/PortfolioCard.astro";
+import BackgroundBlobs from "@/components/fx/BackgroundBlobs.astro";
+import Button from "@/components/ui/Button.astro";
+import { Image } from "astro:assets";
+import { portfolioImage } from "@/lib/images";
+import { getPortfolio } from "@/lib/portfolio";
+import { articleSchema, imageObjectSchema } from "@/lib/schema";
+import { render } from "astro:content";
+
+export async function getStaticPaths() {
+  const all = await getPortfolio();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const cover = portfolioImage(d.cover);
+
+// related: stessa categoria, escluso corrente
+const related = all
+  .filter((p) => p.data.category === d.category && p.id !== entry.id)
+  .slice(0, 3);
+
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: d.category, href: "/wedding/" },
+  { name: d.title, href: `/portfolio-item/${entry.id}/` },
+];
+
+const fmtDate = d.date.toLocaleDateString("it-IT", { year: "numeric", month: "long", day: "numeric" });
+const jsonLd: object[] = [
+  articleSchema({
+    title: d.title,
+    description: d.excerpt,
+    image: cover?.src,
+    datePublished: d.date.toISOString(),
+    url: `/portfolio-item/${entry.id}/`,
+  }),
+];
+if (cover) jsonLd.push(imageObjectSchema({ url: cover.src, caption: d.title }));
+---
+<BaseLayout
+  title={d.title}
+  description={d.excerpt || `${d.title} — ${d.category} firmato Marta Decente.`}
+  image={cover?.src}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <!-- Hero cover -->
+  <section class="relative overflow-hidden px-5 pb-8 pt-28 md:pt-32">
+    <BackgroundBlobs
+      blobs={[{ color: "var(--color-blob-rose)", size: "320px", top: "10%", right: "4%", delay: "0s" }]}
+    />
+    <div class="relative z-10 mx-auto max-w-5xl">
+      <Breadcrumb items={crumbs} class="mb-6" />
+      <p class="text-sm font-medium uppercase tracking-[0.12em] text-muted">{d.category}</p>
+      <h1 class="mt-3 max-w-3xl font-semibold tracking-tight" style="font-size:var(--text-display)">{d.title}</h1>
+      <p class="mt-4 text-sm text-stone-400">
+        <time datetime={d.date.toISOString()}>{fmtDate}</time>
+        {d.photoCredit && <span> · Ph. {d.photoCredit}</span>}
+      </p>
+    </div>
+    {
+      cover && (
+        <div class="relative z-10 mx-auto mt-8 max-w-5xl overflow-hidden rounded-[var(--radius-2xl)]">
+          <Image
+            src={cover}
+            alt={`${d.title} — copertina`}
+            widths={[600, 1000, 1600]}
+            sizes="(max-width: 1024px) 100vw, 1000px"
+            loading="eager"
+            class="aspect-[16/10] w-full object-cover object-top"
+          />
+        </div>
+      )
+    }
+  </section>
+
+  <!-- Body -->
+  {
+    entry.body && entry.body.trim().length > 0 && (
+      <Section bg="bg">
+        <div class="prose prose-stone mx-auto max-w-2xl prose-headings:font-semibold prose-headings:tracking-tight prose-p:leading-relaxed">
+          <Content />
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- Gallery -->
+  {
+    d.gallery.length > 0 && (
+      <Section bg="bg">
+        <h2 class="mb-8 text-center tracking-tight" style="font-size:var(--text-h3)">Galleria</h2>
+        <Lightbox images={d.gallery} title={d.title} />
+      </Section>
+    )
+  }
+
+  <!-- Related -->
+  {
+    related.length > 0 && (
+      <Section bg="sage">
+        <h2 class="mb-8 tracking-tight" style="font-size:var(--text-h3)">Dalla stessa categoria</h2>
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+          {related.map((p) => (
+            <PortfolioCard
+              href={`/portfolio-item/${p.id}/`}
+              title={p.data.title}
+              category={p.data.category}
+              cover={p.data.cover}
+            />
+          ))}
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- CTA -->
+  <Section bg="bg" class="text-center">
+    <div class="mx-auto max-w-xl" data-reveal>
+      <h2 class="tracking-tight" style="font-size:var(--text-h2)">Ti piace questo stile?</h2>
+      <p class="mx-auto mt-3 max-w-md text-muted">Raccontaci il tuo evento: creiamo qualcosa di unico, come questo.</p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <Button href="/contatti/" neon>Richiedi preventivo</Button>
+        <Button href={`https://wa.me/393922957743`} variant="secondary">WhatsApp</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

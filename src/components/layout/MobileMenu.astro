@@ -1,0 +1,86 @@
+---
+// Overlay menu full-screen (mobile/tablet). Il trigger vive in PillNav; l'overlay è renderizzato
+// in BaseLayout (fuori dal contenitore backdrop-blur, che altrimenti crea containing block per fixed).
+import { nav, primaryCta, site } from "@/data/site";
+import { Image } from "astro:assets";
+import logo from "@/assets/site/logo.png";
+---
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-[60] hidden flex-col bg-bg lg:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu di navigazione"
+>
+  <div class="flex items-center justify-between px-6 py-5">
+    <Image src={logo} alt={`${site.name} — Wedding & Events Planner`} widths={[120, 180]} class="h-9 w-auto" />
+
+    <button
+      type="button"
+      id="mm-close"
+      class="grid h-10 w-10 place-items-center rounded-full hover:bg-stone-100"
+      aria-label="Chiudi menu"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-6 py-4" aria-label="Principale (mobile)">
+    <ul class="flex flex-col gap-1">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="block border-b border-stone-100 py-3 text-2xl tracking-tight text-ink"
+            >
+              {item.label}
+            </a>
+            {item.children && (
+              <ul class="mb-2 flex flex-col gap-1 pl-4 pt-1">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href} class="block py-1.5 text-base text-stone-600">
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="px-6 pb-8 pt-2">
+    <a
+      href={primaryCta.href}
+      class="flex w-full items-center justify-center rounded-full bg-ink px-6 py-4 text-base font-medium text-bg"
+    >
+      {primaryCta.label}
+    </a>
+  </div>
+</div>
+
+<script>
+  const openBtn = document.getElementById("mm-open");
+  const closeBtn = document.getElementById("mm-close");
+  const menu = document.getElementById("mobile-menu");
+
+  function setOpen(open: boolean) {
+    if (!menu || !openBtn) return;
+    menu.classList.toggle("hidden", !open);
+    menu.classList.toggle("flex", open);
+    openBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  openBtn?.addEventListener("click", () => setOpen(true));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu && !menu.classList.contains("hidden")) setOpen(false);
+  });
+</script>

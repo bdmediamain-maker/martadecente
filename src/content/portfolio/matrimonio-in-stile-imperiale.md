@@ -1,0 +1,36 @@
+---
+title: "Matrimonio in Stile Imperiale"
+category: "Wedding"
+date: 2019-10-02
+cover: "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale.jpg"
+gallery:
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale088.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-Decente-stile-imperiale079.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale084.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale061.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale023.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale012.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale008.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale020.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale024.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale025.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale01.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale035.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale02.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale014.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale039.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale-1.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale050.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale057.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale06.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale05.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale04.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale058.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale060.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale08.jpg"
+  - "/src/assets/portfolio/matrimonio-in-stile-imperiale/Matrimonio-stile-imperiale062.jpg"
+excerpt: "Matrimonio imperiale con composizioni di rose bianche e lisianthus a decorare la location e i bouquet delle damigelle, dando un tocco regale all'evento."
+lang: "it"
+---
+
+Una lunga distesa di vasi imperiali con composizioni floreali di colore bianco che richiamano la purezza e l’eleganza, adornando la Chiesa di Sant’ Ignazio all’Olivella a Palermo. Molto particolare il mazzetto della sposa dove protagoniste indiscusse son la delicatezza delle peonie, Per le damigelle più piccole invece la scelta più carina è quella della coroncina con fiori di Gypsophila e mazzetto composto da rose bianche e lisianthus. Lo Stile Imperiale delle nozze viene riportato nella confettata realizzata a Villa Malfitano a Palermo con vasi e candelabri in linea con il tema scelto. Per un caloroso benvenuto, un sontuoso ricevimento e un trionfante taglio della torta al centro del giardino della Villa, maestosi tavoli ricchi di particolari oggetti d’arredamento come: ceramiche siciliane artigianali, candelabri in rame, vasi in vetro e terracotta. Tutto è stato progettato e realizzato nei minimi  particolari per esaltare la componente regale dell’evento. Una buona “Musica Jazz Soul”  ha allietato i momenti più belli ed importanti delle nozze.

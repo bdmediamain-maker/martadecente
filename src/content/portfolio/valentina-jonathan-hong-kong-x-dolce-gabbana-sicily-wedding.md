@@ -1,0 +1,35 @@
+---
+title: "Valentina & Jonathan: Hong Kong x Dolce & Gabbana, Sicily Wedding"
+category: "Destination Wedding"
+date: 2024-10-21
+cover: "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-Copertina-2.jpg"
+gallery:
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-01.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-02.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-03.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-04.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-05.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-06.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-07.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-08.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-09.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-10.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-11.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-12-1.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-13.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-14.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-15.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-16.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-17.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-18.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-19.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-20.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-21.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-22.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-23.jpg"
+  - "/src/assets/portfolio/valentina-jonathan-hong-kong-x-dolce-gabbana-sicily-wedding/Nozze-da-sogno-in-stile-DG-24.jpg"
+excerpt: "Jonathan e Valentina vivono ad Hong Kong ma avendo un grande amore per la Sicilia, hanno scelto di coronare qui il loro sogno d’amore."
+lang: "en"
+---
+
+Jonathan e Valentina vivono ad Hong Kong ma avendo un grande amore per la Sicilia, hanno scelto di coronare qui il loro sogno d’amore. Il via a questo meraviglioso progetto lo ha dato proprio la futura sposa, ispirandosi a un suo foulard di Dolce & Gabbana, dai temi grafici e i colori unici che rievocano i paesaggi del territorio siculo. Da qui si è partiti con un meticoloso studio del planning che ha dato vita a un matrimonio indimenticabile. Sia gli sposi che gli invitati hanno soggiornato per alcuni giorni all’hotel Wagner nel cuore della città, consigliato naturalmente dalla wedding planner. Per il loro matrimonio i futuri sposi hanno preferito tra le bellissime chiese del territorio siciliano, la cattedrale di Monreale, patrimonio dell’Unesco. La sposa, con il suo abito haute-couture, accompagnata dal padre e dal suono della marcia nuziale, percorrerà la navata, incrociando lo sguardo commosso del suo futuro marito. Per la festa nuziale è stata scelta una location molto affascinante, Villa Malfitano Whitaker, una villa in stile liberty, con un immenso giardino con piante esotiche. Il rigoglioso spazio esterno è stato allestito studiando al meglio gli spazi e quei dettagli che hanno fatto la differenza, creando un’atmosfera da favola. Inaspettato il cambio d’abito della sposa.. dal raffinato bianco al blu scintillante! Per la cena, sotto un luminoso e pittoresco tetto di luci, un imponente tavolo a ferro di cavallo. Al centro di esso, un lungo festone di fiori, foglie e limoni, ad alternarsi dei grandi candelabri dorati, teste di Moro e pigne. Mise en place direi preziosa: sottopiatti colorati, piatti in porcellana bianca e calici in cristallo. Infine un cadeau per ogni invitato: un folkloristico tamburello siciliano, suonato da tutti gli ospiti che, hanno ballato per l’intera serata, accompagnati dalla musica dal vivo del maestro Antonio Zarcone e la sua band. E come poteva concludersi questo indimenticabile giorno? Con il solenne taglio della torta.. Uno dei momenti più scenografici e fotografati.. un momento che sancisce il legame degli sposi.. per una nuova vita insieme!!

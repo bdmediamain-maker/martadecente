@@ -1,0 +1,42 @@
+---
+import Section from "@/components/ui/Section.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Button from "@/components/ui/Button.astro";
+import { Image } from "astro:assets";
+import { siteImage } from "@/lib/images";
+import { saveTheDate } from "@/data/content";
+
+const img = siteImage("/src/assets/site/save-the-date.jpg");
+---
+<Section bg="bg">
+  <div class="grid items-center gap-12 md:grid-cols-2">
+    <div class="relative overflow-hidden rounded-[var(--radius-2xl)] bg-lavender" data-reveal>
+      {
+        img ? (
+          <Image
+            src={img}
+            alt="Marta Decente, wedding planner, insieme agli sposi"
+            widths={[500, 800]}
+            sizes="(max-width: 768px) 90vw, 45vw"
+            class="aspect-[4/5] w-full object-cover object-top"
+          />
+        ) : (
+          <div class="grid aspect-[4/5] place-items-center text-sm text-muted">
+            {/* {{TODO-cliente}}: foto Save The Date */}
+            Foto in arrivo
+          </div>
+        )
+      }
+    </div>
+    <div data-reveal data-reveal-delay="0.1">
+      <Eyebrow>Marta Decente</Eyebrow>
+      <h2 class="mt-3 tracking-tight" style="font-size:var(--text-h2)">{saveTheDate.title}</h2>
+      <div class="mt-6 space-y-4 text-muted" style="font-size:var(--text-lead);line-height:1.55">
+        {saveTheDate.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="mt-8">
+        <Button href="/chi-sono/" variant="secondary">Scopri chi è Marta</Button>
+      </div>
+    </div>
+  </div>
+</Section>

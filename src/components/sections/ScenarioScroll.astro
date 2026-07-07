@@ -1,0 +1,25 @@
+---
+// Scroll orizzontale: tappe del servizio (momenti/scenari reali). Card 288×160.
+import Section from "@/components/ui/Section.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import ScenarioCard from "@/components/cards/ScenarioCard.astro";
+
+// Tappe del percorso con Marta (sintesi dei servizi reali — non contenuto inventato di fatti).
+const steps = [
+  { label: "01 · Primo incontro", text: "Ci racconti la tua idea, periodo e budget." },
+  { label: "02 · Concept & stile", text: "Tema, colori e mood board su misura." },
+  { label: "03 · Location & fornitori", text: "Selezione di ville, catering e partner." },
+  { label: "04 · Allestimenti", text: "Fiori, luci, tavoli e scenografie." },
+  { label: "05 · Coordinamento", text: "Regia e tempistiche del giorno dell'evento." },
+  { label: "06 · Il tuo giorno", text: "Tu vivi le emozioni, al resto pensiamo noi." },
+];
+---
+<Section bg="bg" wide containerClass="!px-0">
+  <div class="px-5 md:px-8" data-reveal>
+    <Eyebrow>Come lavoriamo</Eyebrow>
+    <h2 class="mt-3 tracking-tight" style="font-size:var(--text-h2)">Dal primo “sì” all'ultimo brindisi</h2>
+  </div>
+  <div class="mt-10 flex snap-x gap-4 overflow-x-auto px-5 pb-4 md:px-8" style="scrollbar-width:thin">
+    {steps.map((s) => <ScenarioCard label={s.label} text={s.text} class="snap-start" />)}
+  </div>
+</Section>

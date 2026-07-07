@@ -1,0 +1,32 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import MagazineList from "@/components/sections/MagazineList.astro";
+import { getPosts, getCategories, PAGE_SIZE } from "@/lib/blog";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const total = Math.ceil(posts.length / PAGE_SIZE);
+  // pagine 2..total (pagina 1 = /magazine/)
+  const pages = [];
+  for (let n = 2; n <= total; n++) pages.push({ params: { page: String(n) } });
+  return pages;
+}
+
+const { page } = Astro.params;
+const current = Number(page);
+const posts = await getPosts();
+const categories = await getCategories();
+const total = Math.ceil(posts.length / PAGE_SIZE);
+const pagePosts = posts.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+const latest = posts.slice(0, 4);
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Magazine", href: "/magazine/" },
+  { name: `Pagina ${current}`, href: `/magazine/page/${current}/` },
+];
+---
+<BaseLayout title={`Magazine — pagina ${current}`} description="Archivio articoli del magazine di Marta Decente.">
+  <PageHeader eyebrow="Magazine" title="Storie, eventi e novità" crumbs={crumbs} />
+  <MagazineList posts={pagePosts} latest={latest} categories={categories} page={{ current, total }} />
+</BaseLayout>

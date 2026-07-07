@@ -1,0 +1,88 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Section from "@/components/ui/Section.astro";
+import ContactForm from "@/components/forms/ContactForm.astro";
+import { siteImage } from "@/lib/images";
+import { site } from "@/data/site";
+
+const heroImg = siteImage("/src/assets/site/contatti-hero.jpg");
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Contatti", href: "/contatti/" },
+];
+const mapQuery = encodeURIComponent(site.address.full);
+---
+<BaseLayout
+  title="Contatti"
+  description="Contatta Marta Decente per matrimoni, eventi e corsi a Palermo. Scrivici, chiamaci o mandaci un messaggio su WhatsApp: ti rispondiamo al più presto."
+>
+  <PageHeader
+    eyebrow="Contatti"
+    title="Contattaci"
+    lead="Scrivi un messaggio per chiedere informazioni su corsi, eventi o per richiedere un appuntamento. Il nostro staff risponderà nel più breve tempo possibile."
+    crumbs={crumbs}
+    image={heroImg}
+    imageAlt="Contatta Marta Decente a Palermo"
+  />
+
+  <Section bg="bg">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <!-- Blocco contatti -->
+      <div data-reveal>
+        <h2 class="text-sm font-semibold uppercase tracking-[0.12em] text-muted">Palermo</h2>
+        <ul class="mt-5 flex flex-col gap-4 text-stone-700">
+          <li>
+            <span class="block text-xs uppercase tracking-wide text-stone-400">Indirizzo</span>
+            {site.address.full}
+          </li>
+          <li>
+            <span class="block text-xs uppercase tracking-wide text-stone-400">Telefono</span>
+            <a href={site.phoneHref} class="hover:text-ink">{site.phone}</a>
+          </li>
+          <li>
+            <span class="block text-xs uppercase tracking-wide text-stone-400">Email</span>
+            <a href={`mailto:${site.email}`} class="hover:text-ink">{site.email}</a><br />
+            <a href={`mailto:${site.emailSecondary}`} class="hover:text-ink">{site.emailSecondary}</a>
+          </li>
+          <li>
+            <span class="block text-xs uppercase tracking-wide text-stone-400">PEC</span>
+            <a href={`mailto:${site.pec}`} class="hover:text-ink">{site.pec}</a>
+          </li>
+          <li class="pt-2 text-sm text-stone-400">
+            {site.legalName} · P.IVA {site.vat}
+          </li>
+        </ul>
+
+        <a
+          href={`https://wa.me/${site.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 font-medium text-bg transition-transform hover:scale-[1.03]"
+        >
+          Scrivici su WhatsApp
+        </a>
+      </div>
+
+      <!-- Form -->
+      <div class="rounded-[var(--radius-2xl)] border border-stone-100 bg-white p-6 shadow-soft md:p-9" data-reveal>
+        <ContactForm />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Mappa -->
+  <section aria-label="Mappa" class="px-5 pb-8">
+    <div class="mx-auto max-w-6xl overflow-hidden rounded-[var(--radius-2xl)] border border-stone-100">
+      <iframe
+        title="Mappa — Via Giacinto Carini 1, Palermo"
+        src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+        width="100%"
+        height="420"
+        style="border:0"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </section>
+</BaseLayout>

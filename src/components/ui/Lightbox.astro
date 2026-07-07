@@ -1,0 +1,117 @@
+---
+// Lightbox gallery accessibile da tastiera (Esc chiude, ←/→ naviga). Island vanilla.
+// Le thumbnail sono <Image> ottimizzate; il full-res è servito via <a href> alla sorgente.
+import { Image } from "astro:assets";
+import { portfolioImage, galleryAlt } from "@/lib/images";
+
+interface Props {
+  images: string[]; // chiavi glob /src/assets/portfolio/<slug>/<file>
+  title: string;
+}
+const { images, title } = Astro.props;
+const resolved = images
+  .map((key, i) => ({ key, img: portfolioImage(key), alt: galleryAlt(title, i, images.length) }))
+  .filter((x) => x.img);
+---
+{
+  resolved.length > 0 && (
+    <div class="lightbox-gallery" data-lightbox>
+      <div class="columns-2 gap-3 md:columns-3 [&>*]:mb-3">
+        {resolved.map((x, i) => (
+          <button
+            type="button"
+            class="group block w-full overflow-hidden rounded-2xl bg-sage"
+            data-lb-index={i}
+            aria-label={`Apri immagine ${i + 1} di ${resolved.length}`}
+          >
+            <Image
+              src={x.img!}
+              alt={x.alt}
+              widths={[300, 600]}
+              sizes="(max-width: 768px) 45vw, 300px"
+              loading="lazy"
+              class="w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            />
+          </button>
+        ))}
+      </div>
+
+      <div
+        class="lb-modal fixed inset-0 z-[60] hidden items-center justify-center bg-ink/92 p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Galleria: ${title}`}
+      >
+        <button type="button" class="lb-close absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Chiudi">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="lb-prev absolute left-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Immagine precedente">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="lb-next absolute right-4 bottom-4 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 md:bottom-auto" aria-label="Immagine successiva">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <figure class="max-h-[88vh] max-w-5xl">
+          <img class="lb-img max-h-[82vh] w-auto rounded-lg object-contain" alt="" />
+          <figcaption class="lb-caption mt-2 text-center text-sm text-white/70"></figcaption>
+        </figure>
+      </div>
+
+      <script type="application/json" data-lb-data set:html={JSON.stringify(resolved.map((x) => ({ src: x.img!.src, alt: x.alt })))} />
+    </div>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-lightbox]").forEach((root) => {
+    const dataEl = root.querySelector<HTMLElement>("[data-lb-data]");
+    if (!dataEl) return;
+    const items: { src: string; alt: string }[] = JSON.parse(dataEl.textContent || "[]");
+    const modal = root.querySelector<HTMLElement>(".lb-modal")!;
+    const imgEl = root.querySelector<HTMLImageElement>(".lb-img")!;
+    const cap = root.querySelector<HTMLElement>(".lb-caption")!;
+    let idx = 0;
+    let lastFocus: HTMLElement | null = null;
+
+    const render = () => {
+      imgEl.src = items[idx].src;
+      imgEl.alt = items[idx].alt;
+      cap.textContent = `${idx + 1} / ${items.length} — ${items[idx].alt}`;
+    };
+    const open = (i: number) => {
+      idx = i;
+      lastFocus = document.activeElement as HTMLElement;
+      render();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+      (root.querySelector(".lb-close") as HTMLElement)?.focus();
+    };
+    const close = () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      lastFocus?.focus();
+    };
+    const move = (d: number) => {
+      idx = (idx + d + items.length) % items.length;
+      render();
+    };
+
+    root.querySelectorAll<HTMLElement>("[data-lb-index]").forEach((btn) => {
+      btn.addEventListener("click", () => open(Number(btn.dataset.lbIndex)));
+    });
+    root.querySelector(".lb-close")?.addEventListener("click", close);
+    root.querySelector(".lb-prev")?.addEventListener("click", () => move(-1));
+    root.querySelector(".lb-next")?.addEventListener("click", () => move(1));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (modal.classList.contains("hidden")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") move(-1);
+      if (e.key === "ArrowRight") move(1);
+    });
+  });
+</script>

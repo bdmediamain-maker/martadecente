@@ -1,0 +1,77 @@
+---
+// Banda CTA "Scegli la tua wedding destination!" (verbatim titolo) → destination.
+// Con `image`: foto full-bleed + scrim scuro. Senza: fondo ink + blob.
+import { destinationCta } from "@/data/content";
+import BackgroundBlobs from "@/components/fx/BackgroundBlobs.astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image?: ImageMetadata;
+  imageAlt?: string;
+  // colori delle sezioni adiacenti per fondere i bordi (niente tagli netti)
+  topBlend?: string;
+  bottomBlend?: string;
+}
+const {
+  image,
+  imageAlt,
+  topBlend = "var(--color-bg)",
+  bottomBlend = "var(--color-ink)",
+} = Astro.props;
+---
+<section class="relative overflow-hidden bg-ink py-24 text-center text-bg md:py-32">
+  {
+    image ? (
+      <>
+        <Image
+          src={image}
+          alt={imageAlt ?? destinationCta.title}
+          widths={[768, 1280, 1920]}
+          sizes="100vw"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover object-top"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/60 to-ink/50" aria-hidden="true" />
+      </>
+    ) : (
+      <BackgroundBlobs
+        blobs={[
+          { color: "rgba(255,183,178,0.25)", size: "400px", top: "-20%", left: "10%", delay: "0s" },
+          { color: "rgba(230,230,250,0.18)", size: "460px", bottom: "-30%", right: "8%", delay: "-3s" },
+        ]}
+      />
+    )
+  }
+  <!-- feather: fonde i bordi con le sezioni sopra/sotto -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 z-[1] h-24 md:h-32"
+    style={`background:linear-gradient(to bottom, ${topBlend}, transparent)`}
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 md:h-32"
+    style={`background:linear-gradient(to top, ${bottomBlend}, transparent)`}
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-3xl px-5" data-reveal>
+    <h2 class="tracking-tight" style="font-size:var(--text-h2)">{destinationCta.title}</h2>
+    <p class="mx-auto mt-4 max-w-lg text-white/70" style="font-size:var(--text-lead)">
+      La Sicilia come cornice del tuo evento: mare, borghi, ville storiche e buon cibo.
+    </p>
+    <div class="mt-8">
+      <a
+        href={destinationCta.cta.href}
+        class="group relative inline-flex items-center rounded-full bg-bg px-8 py-4 text-base font-medium text-ink transition-transform duration-300 hover:scale-[1.04]"
+      >
+        <span class="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-coral to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute inset-x-0 -bottom-px mx-auto h-px w-3/4 bg-gradient-to-r from-transparent via-coral to-transparent opacity-50 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></span>
+        <span class="pointer-events-none absolute inset-x-0 -bottom-1 mx-auto h-3 w-2/3 rounded-full bg-coral/50 blur-md opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></span>
+        <span class="relative z-10">{destinationCta.cta.label}</span>
+      </a>
+    </div>
+  </div>
+</section>

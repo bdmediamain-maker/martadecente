@@ -1,0 +1,59 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHeader from "@/components/ui/PageHeader.astro";
+import Section from "@/components/ui/Section.astro";
+import PortfolioGrid from "@/components/sections/PortfolioGrid.astro";
+import LeadCapture from "@/components/sections/LeadCapture.astro";
+import PhotoBand from "@/components/sections/PhotoBand.astro";
+import { getByCategory, toCardItem, categoryCoverKey } from "@/lib/portfolio";
+import { siteImage, portfolioImage } from "@/lib/images";
+import { destination } from "@/data/content";
+
+const items = (await getByCategory("Destination Wedding")).map(toCardItem);
+const heroImg = siteImage("/src/assets/site/destination-hero.jpg");
+const bandImg = portfolioImage(await categoryCoverKey("Destination Wedding", 1));
+const crumbs = [
+  { name: "Home", href: "/" },
+  { name: "Destination Wedding", href: "/destination-wedding/" },
+];
+---
+<BaseLayout
+  title="Destination Wedding in Sicilia"
+  description="Destination wedding in Sicilia: ville storiche, borghi e mare per coppie italiane e straniere. Marta Decente organizza il tuo matrimonio da sogno."
+>
+  <PageHeader
+    eyebrow="Destination Wedding"
+    title={destination.payoff}
+    crumbs={crumbs}
+    image={heroImg}
+    imageAlt="Matrimonio da sogno in Sicilia"
+  />
+
+  <Section bg="bg">
+    <div class="mx-auto max-w-3xl" data-reveal>
+      <p class="text-pretty leading-relaxed text-stone-700" style="font-size:1.075rem">{destination.body}</p>
+    </div>
+  </Section>
+
+  <Section bg="bg">
+    {
+      items.length > 0 ? (
+        <PortfolioGrid items={items} />
+      ) : (
+        <p class="text-center text-muted">Le schede saranno disponibili a breve.</p>
+      )
+    }
+  </Section>
+
+  <PhotoBand
+    image={bandImg}
+    imageAlt="Nozze in una villa storica siciliana"
+    eyebrow="La Sicilia come cornice"
+    title="Sole, mare, borghi e buon cibo per il tuo giorno"
+    text="In 15 anni di attività, tra le wedding planner più richieste dalle coppie che scelgono la Sicilia."
+    cta={{ label: "Parlaci del tuo matrimonio", href: "/contatti/" }}
+    bottomBlend="var(--color-ink)"
+  />
+
+  <LeadCapture />
+</BaseLayout>

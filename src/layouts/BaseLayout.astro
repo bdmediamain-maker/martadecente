@@ -1,0 +1,106 @@
+---
+import "@/styles/global.css";
+import { site } from "@/data/site";
+import { localBusinessSchema } from "@/lib/schema";
+import GrainOverlay from "@/components/fx/GrainOverlay.astro";
+import PillNav from "@/components/layout/PillNav.astro";
+import MobileMenu from "@/components/layout/MobileMenu.astro";
+import Preloader from "@/components/layout/Preloader.astro";
+import Footer from "@/components/layout/Footer.astro";
+import WhatsAppFloat from "@/components/ui/WhatsAppFloat.astro";
+import CookieConsent from "@/components/layout/CookieConsent.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  canonical?: string;
+  jsonLd?: object[]; // schema aggiuntivi per pagina
+  ogType?: string;
+}
+const {
+  title,
+  description = site.seo.defaultDescription,
+  image = site.seo.ogImage,
+  noindex = false,
+  canonical,
+  jsonLd = [],
+  ogType = "website",
+} = Astro.props;
+
+const fullTitle = title ? site.seo.titleTemplate.replace("%s", title) : site.seo.defaultTitle;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site.url).href;
+const ogImageUrl = image.startsWith("http") ? image : new URL(image, site.url).href;
+const schemas = [localBusinessSchema(), ...jsonLd];
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <meta name="theme-color" content="#FDFCF8" />
+    <meta name="generator" content={Astro.generator} />
+
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    <!-- preloader solo 1 volta per sessione: evita il flash nelle pagine successive -->
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem("md-preloaded")) document.documentElement.classList.add("preloaded");
+      } catch (e) {}
+    </script>
+
+    <!-- fallback: senza JS mostra tutto il contenuto rivelabile -->
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <Preloader />
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-bg"
+    >
+      Salta al contenuto
+    </a>
+    <GrainOverlay />
+    <PillNav />
+    <MobileMenu />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+    <CookieConsent />
+
+    <script>
+      import "@/lib/motion.client.ts";
+    </script>
+  </body>
+</html>

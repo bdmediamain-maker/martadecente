@@ -1,0 +1,123 @@
+---
+// Lista magazine + sidebar (search + ultimi articoli dinamici + categorie).
+import Section from "@/components/ui/Section.astro";
+import BlogCard from "@/components/cards/BlogCard.astro";
+import type { BlogEntry } from "@/lib/blog";
+
+interface Props {
+  posts: BlogEntry[];
+  latest: BlogEntry[];
+  categories: { name: string; slug: string; count: number }[];
+  page?: { current: number; total: number };
+}
+const { posts, latest, categories, page } = Astro.props;
+---
+<Section bg="bg">
+  <div class="grid gap-12 lg:grid-cols-[1fr_300px]">
+    <!-- Lista -->
+    <div>
+      <div class="grid gap-6 sm:grid-cols-2" data-mag-list>
+        {
+          posts.map((p, i) => (
+            <BlogCard
+              href={`/magazine/${p.id}/`}
+              title={p.data.title}
+              date={p.data.date}
+              excerpt={p.data.excerpt}
+              cover={p.data.cover}
+              categories={p.data.categories}
+              featured={p.data.featured}
+              loading={i < 2 ? "eager" : "lazy"}
+            />
+          ))
+        }
+      </div>
+
+      {
+        page && page.total > 1 && (
+          <nav class="mt-12 flex items-center justify-center gap-2" aria-label="Paginazione">
+            {Array.from({ length: page.total }).map((_, i) => {
+              const n = i + 1;
+              const href = n === 1 ? "/magazine/" : `/magazine/page/${n}/`;
+              const active = n === page.current;
+              return (
+                <a
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  class={`grid h-10 w-10 place-items-center rounded-full text-sm font-medium ${
+                    active ? "bg-ink text-bg" : "border border-stone-200 text-ink hover:border-stone-300"
+                  }`}
+                >
+                  {n}
+                </a>
+              );
+            })}
+          </nav>
+        )
+      }
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="flex flex-col gap-8">
+      <div>
+        <label for="mag-search" class="mb-2 block text-sm font-semibold">Cerca</label>
+        <input
+          id="mag-search"
+          type="search"
+          placeholder="Cerca un articolo…"
+          data-mag-search
+          class="w-full rounded-full border border-stone-200 bg-stone-50 px-5 py-3 text-sm focus:border-ink focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <h2 class="mb-3 text-sm font-semibold">Ultimi articoli</h2>
+        <ul class="flex flex-col gap-3">
+          {
+            latest.map((p) => (
+              <li>
+                <a href={`/magazine/${p.id}/`} class="text-sm text-muted hover:text-ink">
+                  {p.data.title}
+                </a>
+                <div class="text-xs text-stone-400">
+                  {p.data.date.toLocaleDateString("it-IT", { day: "2-digit", month: "long", year: "numeric" })}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {
+        categories.length > 0 && (
+          <div>
+            <h2 class="mb-3 text-sm font-semibold">Categorie</h2>
+            <ul class="flex flex-wrap gap-2">
+              {categories.map((c) => (
+                <a
+                  href={`/magazine/categoria/${c.slug}/`}
+                  class="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-sm text-ink hover:border-stone-300"
+                >
+                  {c.name} <span class="text-stone-400">{c.count}</span>
+                </a>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </aside>
+  </div>
+</Section>
+
+<script>
+  // ricerca client-side sul titolo/estratto (semplice, no dipendenze)
+  const input = document.querySelector<HTMLInputElement>("[data-mag-search]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-mag-list] article");
+  input?.addEventListener("input", () => {
+    const q = input.value.toLowerCase().trim();
+    cards.forEach((card) => {
+      const text = card.textContent?.toLowerCase() || "";
+      card.style.display = !q || text.includes(q) ? "" : "none";
+    });
+  });
+</script>

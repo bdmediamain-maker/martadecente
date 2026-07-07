@@ -1,0 +1,39 @@
+# 301 dai vecchi URL WordPress → nuova struttura (brief F7)
+# Pagine principali
+/i-corsi-della-wedding-planner-decente/   /corsi/                        301
+/i-corsi-della-wedding-planner-decente    /corsi/                        301
+/ultime-notizie-marta-decente/            /magazine/                     301
+/ultime-notizie-marta-decente             /magazine/                     301
+/wedding-servizi-marta-decente/           /servizi/                      301
+/wedding-servizi-marta-decente            /servizi/                      301
+/wedding-marta-decente/                   /wedding/                      301
+/wedding-marta-decente                    /wedding/                      301
+
+# Events → /eventi/<categoria>/
+/feste-di-compleanno-a-tema/              /eventi/brindisi-speciali/     301
+/feste-di-compleanno-a-tema               /eventi/brindisi-speciali/     301
+/baby-planner/                            /eventi/baby-planner/          301
+/baby-planner                             /eventi/baby-planner/          301
+/eventi-mondani/                          /eventi/eventi-mondani/        301
+/eventi-mondani                           /eventi/eventi-mondani/        301
+/meeting-congressi/                       /eventi/meeting-congressi/     301
+/meeting-congressi                        /eventi/meeting-congressi/     301
+
+# Portfolio category → sezioni
+/portfolio-category/wedding/              /wedding/                      301
+/portfolio-category/brindisi-speciali/    /eventi/brindisi-speciali/     301
+/portfolio-category/baby-planner/         /eventi/baby-planner/          301
+/portfolio-category/eventi-mondani/       /eventi/eventi-mondani/        301
+/portfolio-category/meeting-congressi/    /eventi/meeting-congressi/     301
+/portfolio-category/corsi/                /corsi/                        301
+
+# Blog: tassonomia unica /magazine/ (i post mantengono lo slug finale)
+/news/*                                   /magazine/:splat               301
+/events/*                                 /magazine/:splat               301
+/category/news/                           /magazine/categoria/news/      301
+
+# Locandine dismessa
+/locandine/                               /magazine/                     301
+/locandine                                /magazine/                     301
+
+# /portfolio-item/<slug>/ resta INVARIATO (nessun redirect)

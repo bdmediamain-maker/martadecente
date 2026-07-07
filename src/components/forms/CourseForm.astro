@@ -1,0 +1,57 @@
+---
+// CourseForm (Formspree). Campi VERBATIM dal sito: Nome e Cognome*, Email*, Telefono*,
+// Richieste particolari. Submit "Invia".
+import { site } from "@/data/site";
+---
+<form
+  class="flex flex-col gap-4"
+  action={site.formspree.course}
+  method="POST"
+  novalidate
+  data-ajax-form
+  aria-describedby="course-status"
+>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="k-name" class="mb-1.5 block text-sm font-medium">Nome e Cognome *</label>
+      <input id="k-name" name="nome" type="text" required autocomplete="name"
+        class="w-full rounded-full border border-stone-200 bg-stone-50 px-5 py-3.5 focus:border-ink focus:outline-none" />
+    </div>
+    <div>
+      <label for="k-email" class="mb-1.5 block text-sm font-medium">Email *</label>
+      <input id="k-email" name="email" type="email" required autocomplete="email"
+        class="w-full rounded-full border border-stone-200 bg-stone-50 px-5 py-3.5 focus:border-ink focus:outline-none" />
+    </div>
+  </div>
+  <div>
+    <label for="k-phone" class="mb-1.5 block text-sm font-medium">Telefono *</label>
+    <input id="k-phone" name="telefono" type="tel" required autocomplete="tel"
+      class="w-full rounded-full border border-stone-200 bg-stone-50 px-5 py-3.5 focus:border-ink focus:outline-none" />
+  </div>
+  <div>
+    <label for="k-notes" class="mb-1.5 block text-sm font-medium">Richieste particolari</label>
+    <textarea id="k-notes" name="richieste" rows="4"
+      class="w-full rounded-3xl border border-stone-200 bg-stone-50 px-5 py-3.5 focus:border-ink focus:outline-none"></textarea>
+  </div>
+
+  <label class="flex items-start gap-2 text-sm text-muted">
+    <input type="checkbox" name="privacy" required class="mt-1" />
+    <span>Ho letto la <a href="/privacy/" class="underline hover:text-ink">privacy policy</a> e acconsento al trattamento dei dati. *</span>
+  </label>
+
+  <input type="hidden" name="_subject" value="Nuova iscrizione corso — dal sito" />
+  <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="mt-2 flex items-center gap-4">
+    <button type="submit"
+      class="rounded-full bg-ink px-8 py-4 font-medium text-bg transition-transform duration-300 hover:scale-[1.03] disabled:opacity-60">
+      Invia
+    </button>
+    <p id="course-status" role="status" aria-live="polite" class="text-sm text-muted"></p>
+  </div>
+</form>
+
+<script>
+  import { attachFormspree } from "@/lib/forms.client.ts";
+  document.querySelectorAll<HTMLFormElement>("[data-ajax-form]").forEach((f) => attachFormspree(f));
+</script>

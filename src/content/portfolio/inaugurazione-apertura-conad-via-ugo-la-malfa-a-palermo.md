@@ -1,0 +1,36 @@
+---
+title: "Inaugurazione Apertura Conad via Ugo La Malfa a Palermo"
+category: "Eventi Mondani"
+date: 2020-05-30
+cover: "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa.jpg"
+gallery:
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-026.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-023.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-003.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-40.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-005-rotated-e1590838613199.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-006-rotated-e1590838634198.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-007-rotated-e1590838648449.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-011.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-012-rotated-e1590838565960.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-013-rotated-e1590838539813.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-016.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-018.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-019.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-004.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-028.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-029.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-031.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-032.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-033.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-020.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-035.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-002.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-via-Ugo-La-Malfa-040.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-Via-Ugo-La-Malfa-41.jpg"
+  - "/src/assets/portfolio/inaugurazione-apertura-conad-via-ugo-la-malfa-a-palermo/Conad-Via-Ugo-La-Malfa-42.jpg"
+excerpt: "Apertura Nuovo Conad Superstore, una superficie di 1650 metri quadrati, 7 casse, spaziosi reparti con banchi assistiti di ortofrutta, carni e molto altro"
+lang: "it"
+---
+
+Apertura Nuovo Conad Superstore, una superficie di 1650 metri quadrati, 7 casse, spaziosi reparti con banchi assistiti di ortofrutta, carni, gastronomia, pane e pizza, pasticceria, pesce, oltre a surgelati, enoteca, generi vari e non, con 8.000 prodotti, molti dei quali provengono da fornitori locali. Tutto è stato gestito nei migliori dei modi, dal taglio del nastro alle pubbliche relazioni con radio e tv locali. Maestoso buffet realizzato dallo Chef Criscione, e dal suo staff, terminando con il famoso angolo dedicato ai dolci. Suggestivo Cooking Show, con la realizzazione LIVE sua Maestà “La Mega Cassata Siciliana”. Non sono mancati momenti di intrattenimento e di animazione con diversi gruppi musicali, DJ, animatori, balloon art e mascotte.

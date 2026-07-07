@@ -1,0 +1,68 @@
+---
+// Blob sfocati decorativi (corallo/rosa/lavanda) — solo forma, mai testo (guardrail #1).
+// Float 6s, disattivato in prefers-reduced-motion.
+interface Blob {
+  color?: string; // css color / var
+  size?: string; // es. "480px"
+  top?: string;
+  left?: string;
+  right?: string;
+  bottom?: string;
+  delay?: string;
+}
+interface Props {
+  blobs?: Blob[];
+  class?: string;
+}
+const {
+  class: className = "",
+  blobs = [
+    { color: "var(--color-blob-rose)", size: "440px", top: "-8%", left: "-6%", delay: "0s" },
+    { color: "var(--color-blob-lav)", size: "520px", bottom: "-12%", right: "-8%", delay: "-3s" },
+  ],
+} = Astro.props;
+---
+<div class={`blobs ${className}`} aria-hidden="true">
+  {
+    blobs.map((b) => (
+      <span
+        class="blob"
+        style={`--b-color:${b.color ?? "var(--color-blob-rose)"};--b-size:${b.size ?? "440px"};${
+          b.top ? `top:${b.top};` : ""
+        }${b.left ? `left:${b.left};` : ""}${b.right ? `right:${b.right};` : ""}${
+          b.bottom ? `bottom:${b.bottom};` : ""
+        }animation-delay:${b.delay ?? "0s"};`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .blobs {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob {
+    position: absolute;
+    width: var(--b-size);
+    height: var(--b-size);
+    background: var(--b-color);
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blob {
+      animation: none;
+    }
+  }
+</style>

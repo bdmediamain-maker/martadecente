@@ -1,0 +1,110 @@
+---
+// Footer scuro con sfondo plasma decorativo (OGL). NIENTE residui demo. Dati Carini 1.
+// "Ultimi articoli" dinamico. Testo chiaro su ink: contrasto AA garantito da scrim.
+import { site, nav, primaryCta } from "@/data/site";
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import logo from "@/assets/site/logo.png";
+import PlasmaBackground from "@/components/fx/PlasmaBackground.astro";
+
+let latest: { title: string; slug: string; date: Date }[] = [];
+try {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  latest = posts
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .slice(0, 3)
+    .map((p) => ({ title: p.data.title, slug: p.id, date: p.data.date }));
+} catch {
+  latest = [];
+}
+const year = new Date().getFullYear();
+const fmt = (d: Date) => d.toLocaleDateString("it-IT", { day: "2-digit", month: "long", year: "numeric" });
+---
+<footer class="relative overflow-hidden bg-ink text-bg">
+  <!-- sfondo plasma pastello (corallo→lavanda) -->
+  <PlasmaBackground colorA="#FFB7B2" colorB="#E6E6FA" speed={0.5} scale={1.3} opacity={0.5} />
+  <!-- scrim per leggibilità del testo chiaro sui punti luce del plasma -->
+  <div class="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/45 to-ink/70" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-4 md:px-8">
+    <!-- Brand + contatti -->
+    <div class="md:col-span-1">
+      <a href="/" class="inline-flex items-center" aria-label={`${site.name} — home`}>
+        <Image src={logo} alt={`${site.name} — Wedding & Events Planner`} widths={[120, 180]} class="h-11 w-auto brightness-0 invert" />
+      </a>
+      <p class="mt-4 text-sm leading-relaxed text-white/65">
+        {site.tagline} a {site.city}.<br />Matrimoni ed eventi curati in ogni dettaglio in tutta la Sicilia.
+      </p>
+    </div>
+
+    <!-- Contatti -->
+    <div>
+      <h2 class="text-sm font-semibold tracking-tight">Contatti</h2>
+      <ul class="mt-4 flex flex-col gap-2 text-sm text-white/65">
+        <li><a href={site.phoneHref} class="transition-colors hover:text-white">{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`} class="transition-colors hover:text-white">{site.email}</a></li>
+        <li>{site.address.full}</li>
+        <li class="pt-2 text-xs text-white/40">
+          {site.legalName} · P.IVA {site.vat}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Naviga -->
+    <div>
+      <h2 class="text-sm font-semibold tracking-tight">Naviga</h2>
+      <ul class="mt-4 flex flex-col gap-2 text-sm text-white/65">
+        {
+          nav
+            .filter((n) => n.href !== "/")
+            .map((n) => (
+              <li>
+                <a href={n.href} class="transition-colors hover:text-white">
+                  {n.label}
+                </a>
+              </li>
+            ))
+        }
+      </ul>
+    </div>
+
+    <!-- Ultimi articoli (dinamico) + social -->
+    <div>
+      <h2 class="text-sm font-semibold tracking-tight">Dal Magazine</h2>
+      {
+        latest.length > 0 ? (
+          <ul class="mt-4 flex flex-col gap-3 text-sm">
+            {latest.map((p) => (
+              <li>
+                <a href={`/magazine/${p.slug}/`} class="text-white/65 transition-colors hover:text-white">
+                  {p.title}
+                </a>
+                <div class="text-xs text-white/40">{fmt(p.date)}</div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-4 text-sm text-white/65">Presto nuovi articoli.</p>
+        )
+      }
+      <div class="mt-5 flex gap-3">
+        <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid h-9 w-9 place-items-center rounded-full border border-white/25 transition-colors hover:border-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="grid h-9 w-9 place-items-center rounded-full border border-white/25 transition-colors hover:border-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8h2V5h-2c-1.7 0-3 1.3-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8c0-.6.4-1 1-1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-white/45 md:flex-row md:px-8">
+      <p>© {year} {site.legalName}. Tutti i diritti riservati.</p>
+      <div class="flex items-center gap-4">
+        <a href={primaryCta.href} class="transition-colors hover:text-white">{primaryCta.label}</a>
+        <a href="/privacy/" class="transition-colors hover:text-white">Privacy &amp; Cookie</a>
+      </div>
+    </div>
+  </div>
+</footer>

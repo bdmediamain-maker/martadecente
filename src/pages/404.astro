@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/components/ui/Button.astro";
+import BackgroundBlobs from "@/components/fx/BackgroundBlobs.astro";
+---
+<BaseLayout title="Pagina non trovata" noindex>
+  <section class="relative grid min-h-[80vh] place-items-center overflow-hidden px-6 text-center">
+    <BackgroundBlobs />
+    <div class="relative z-10">
+      <p class="text-sm font-medium uppercase tracking-[0.12em] text-muted">Errore 404</p>
+      <h1 class="mt-4 text-5xl tracking-tight md:text-6xl">Questa pagina è volata via</h1>
+      <p class="mx-auto mt-4 max-w-md text-muted">
+        Forse il link è cambiato. Torna alla home o scrivici: organizziamo insieme il tuo evento.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <Button href="/" neon>Torna alla home</Button>
+        <Button href="/contatti/" variant="secondary">Contattaci</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

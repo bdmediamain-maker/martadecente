@@ -1,0 +1,14 @@
+---
+// Accento a mano (Reenie Beanie) — USO PARSIMONIOSO: 1 parola hero + firme testimonial.
+// Non usare in paragrafi, menu, bottoni, UI (guardrail #2).
+// Colore = ink (default) o muted per firme. MAI corallo su testo (guardrail #1).
+interface Props {
+  class?: string;
+  as?: "span" | "em";
+}
+const { class: className = "", as = "span" } = Astro.props;
+const Tag = as;
+---
+<Tag class={`font-hand leading-none text-ink ${className}`}>
+  <slot />
+</Tag>

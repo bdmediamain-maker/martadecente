@@ -1,0 +1,57 @@
+---
+// Banner cookie GDPR minimale (no tracker caricati finché non c'è consenso).
+// Persistenza in localStorage; nessuna dipendenza esterna.
+---
+<div
+  id="cookie-banner"
+  class="fixed inset-x-3 bottom-3 z-50 hidden max-w-md rounded-2xl border border-stone-200 bg-white p-5 shadow-soft md:left-5 md:right-auto"
+  role="dialog"
+  aria-live="polite"
+  aria-label="Preferenze cookie"
+>
+  <p class="text-sm text-stone-600">
+    Usiamo cookie tecnici e, previo consenso, di misurazione anonima per migliorare
+    il sito. Leggi la <a href="/privacy/" class="underline underline-offset-2 hover:text-ink">privacy &amp; cookie policy</a>.
+  </p>
+  <div class="mt-4 flex gap-2">
+    <button
+      type="button"
+      id="cookie-accept"
+      class="flex-1 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-bg transition-transform hover:scale-[1.02]"
+    >
+      Accetta
+    </button>
+    <button
+      type="button"
+      id="cookie-reject"
+      class="flex-1 rounded-full border border-stone-200 px-4 py-2.5 text-sm font-medium text-ink hover:border-stone-300"
+    >
+      Solo necessari
+    </button>
+  </div>
+</div>
+
+<script>
+  const KEY = "md-cookie-consent";
+  const banner = document.getElementById("cookie-banner");
+  function show() {
+    banner?.classList.remove("hidden");
+  }
+  function hide() {
+    banner?.classList.add("hidden");
+  }
+  function save(value: "all" | "necessary") {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {}
+    hide();
+    if (value === "all") (window as any).dataLayer?.push({ event: "consent_granted" });
+  }
+  try {
+    if (!localStorage.getItem(KEY)) show();
+  } catch {
+    show();
+  }
+  document.getElementById("cookie-accept")?.addEventListener("click", () => save("all"));
+  document.getElementById("cookie-reject")?.addEventListener("click", () => save("necessary"));
+</script>

@@ -1,0 +1,38 @@
+---
+title: "Corso di Flowers Design"
+category: "Corsi"
+date: 2025-02-25
+cover: "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-Copertina.jpg"
+gallery:
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-01.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-02.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-03.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-04.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-05.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-06.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-07.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-08.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-09.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-10.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-11.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-12.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-13.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-14.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-15.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-16.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-17.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-18.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-19.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-20.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-21.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-22.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-23.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-24.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-25.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-26.jpg"
+  - "/src/assets/portfolio/corso-di-flowers-design/Corso-di-flowers-design-27.jpg"
+excerpt: "La Wedding ed Event Planner Marta Decente, con la partecipazione di un Flower Designer Gioacchino Vitale, ha tenuto un corso di Flowers Design."
+lang: "it"
+---
+
+La Wedding ed Event Planner Marta Decente, con la partecipazione di un Flower Designer Gioacchino Vitale, ha tenuto un corso di Flowers Design. È stato possibile imparare a realizzare decorazioni per cerimonie, tra le quali bouquet da sposa e centrotavola. Marta Decente, unica per la realizzazione di corsi intensivi in materia di wedding, ha ideato questo corso al fine di mostrare ai suoi corsisti, e non solo, quanto il lavoro del flower designer sia importante come figura professionale durante l’organizzazione di un evento. Questo laboratorio è pensato sia per appassionati e professionisti che desiderano perfezionare le loro competenze, sia per tutti coloro che vogliono intraprendere delle attività dove la figura del flower designer è fondamentale.
